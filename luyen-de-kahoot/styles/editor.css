@@ -1,0 +1,330 @@
+/* =========================================================================
+   AZOTA-STYLE LINE-NUMBERED CODE EDITOR (Wrapped-line accurate gutter)
+   ========================================================================= */
+.az-code-shell {
+  position: relative;
+  background: #FFFFFF;
+  color: #111827;
+  border-radius: 0;
+  overflow: hidden;
+  min-height: 440px;
+  height: 575px;
+  border: 0;
+}
+
+.az-code-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44px;
+  background: #FFFFFF;
+  border-right: 1px solid #F1F5F9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.az-code-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 14px 18px 28px 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  pointer-events: none;
+  z-index: 1;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0px;
+  tab-size: 4;
+}
+
+.ed-row {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.ed-ln {
+  width: 44px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 10px;
+  color: #94A3B8;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.ed-code {
+  flex: 1;
+  min-width: 0;
+  padding-left: 12px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  color: #111827;
+}
+
+.az-code-textarea {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 44px;
+  width: calc(100% - 44px);
+  height: 100%;
+  margin: 0;
+  padding: 14px 18px 28px 12px;
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 2;
+  background: transparent;
+  color: transparent;
+  caret-color: #0F172A;
+  -webkit-text-fill-color: transparent;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0px;
+  tab-size: 4;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.az-code-textarea::selection {
+  background: rgba(236, 72, 153, 0.22);
+  color: transparent;
+}
+
+.az-code-textarea::placeholder {
+  color: #94A3B8;
+  -webkit-text-fill-color: #94A3B8;
+}
+
+/* Syntax tokens (zero width shift via text-shadow) */
+.tok-section {
+  color: #BE185D;
+  background: rgba(236, 72, 153, 0.12);
+  border-radius: 4px;
+  text-shadow: 0.45px 0 0 #BE185D;
+}
+
+.tok-question {
+  color: #1D4ED8;
+  background: rgba(37, 99, 235, 0.08);
+  border-radius: 4px;
+  text-shadow: 0.35px 0 0 #1D4ED8;
+}
+
+.tok-option {
+  color: #E11D74;
+  text-shadow: 0.35px 0 0 #E11D74;
+}
+
+.tok-correct {
+  color: #15803D;
+  background: rgba(22, 163, 74, 0.16);
+  border-radius: 4px;
+  text-shadow: 0.45px 0 0 #15803D;
+}
+
+.tok-content {
+  color: #111827;
+}
+
+/* =========================================================================
+   AZOTA-STYLE UNIFIED SPLIT EDITOR LAYOUT
+   ========================================================================= */
+.ed-topbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 0 14px;
+  min-height: 50px;
+}
+
+.ed-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 340px;
+  flex: 1 1 180px;
+}
+
+.ed-title-input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0F172A;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.ed-title-input:hover {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+.ed-title-input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #46178F;
+  box-shadow: 0 0 0 3px rgba(70, 23, 143, 0.12);
+}
+
+.ed-pane-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.ed-pane-toggle-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.ed-pane-toggle-btn.is-on {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Answer option button (Azota green pill on correct) */
+.ed-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 10px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #0F172A;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.ed-opt-btn:hover {
+  border-color: #94A3B8;
+  background: #F8FAFC;
+}
+
+.ed-opt-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.ed-opt-btn.is-correct {
+  border-color: #16A34A;
+  background: #ECFDF5;
+  box-shadow: 0 1px 2px rgba(22, 163, 74, 0.12);
+}
+
+.ed-opt-btn.is-correct .ed-opt-letter {
+  background: #15803D;
+  color: #FFFFFF;
+}
+
+.ed-opt-btn.is-correct .ed-opt-text {
+  font-weight: 700;
+  color: #14532D;
+}
+
+.ed-opt-check {
+  color: #15803D;
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.ed-q-card-pulse {
+  animation: edCardPulse 950ms ease;
+}
+
+@keyframes edCardPulse {
+  0% { box-shadow: 0 0 0 0 rgba(70, 23, 143, 0.45); border-color: #46178F; }
+  45% { box-shadow: 0 0 0 5px rgba(70, 23, 143, 0.15); border-color: #E11D74; }
+  100% { box-shadow: 0 0 0 0 rgba(70, 23, 143, 0); }
+}
+
+@media (min-width: 1024px) and (min-height: 540px) {
+  #view-editor:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  #editor-split-pane {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+    overflow: hidden;
+  }
+
+  #editor-questions-pane,
+  #editor-code-pane {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #editor-code-pane .az-code-shell {
+    flex: 1 1 0;
+    min-height: 260px;
+    height: auto;
+  }
+
+  #editor-questions-pane #parsed-preview-list {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+  }
+}

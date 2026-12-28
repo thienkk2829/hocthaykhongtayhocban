@@ -1,0 +1,117 @@
+<!-- VIEW 4: PLAY -->
+    <section id="view-play" class="hidden max-w-4xl mx-auto space-y-4">
+      <div class="bg-[var(--card,#FFFFFF)] border border-[var(--border,#E5E7EB)] rounded-2xl px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="btn-exit-play" type="button" title="Thoát" class="px-2.5 py-1.5 rounded-xl border border-[var(--border,#E5E7EB)] bg-[var(--background,#F6F7FB)] text-xs font-bold hover:opacity-80 transition inline-flex items-center gap-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>Thoát</span>
+          </button>
+          <span id="hud-section-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg text-white truncate max-w-[140px] sm:max-w-[230px]" style="background:#46178F;">Phần I</span>
+          <span id="hud-progress-text" class="text-xs sm:text-sm font-extrabold tabular-nums">Câu 1 / 1</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="hud-exam-timer-pill" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs sm:text-sm font-black tabular-nums border border-[var(--border,#E5E7EB)] bg-[var(--background,#F6F7FB)]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span id="hud-exam-timer-val">15:00</span>
+          </div>
+
+          <div id="hud-streak-badge" class="hidden items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black text-white" style="background: linear-gradient(135deg, #F97316, #E11D74);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <span id="hud-streak-value">x2</span>
+          </div>
+
+          <div id="hud-score-pill" class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)]">
+            <span class="text-xs text-[var(--muted-foreground,#64748B)] font-bold">Điểm</span>
+            <span id="hud-score-value" class="text-sm sm:text-base font-black tabular-nums" style="color:#46178F;">0</span>
+          </div>
+
+          <button id="play-sound-toggle-btn" type="button" title="Âm thanh" class="w-8 h-8 rounded-xl border border-[var(--border,#E5E7EB)] bg-[var(--background,#F6F7FB)] flex items-center justify-center hover:opacity-85 transition shrink-0">
+            <svg id="play-sound-icon-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="play-sound-icon-off" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+
+          <button id="btn-open-navigator" type="button" title="Danh sách câu" class="px-3 py-1.5 rounded-xl font-extrabold text-xs text-white inline-flex items-center gap-1.5 transition hover:opacity-90" style="background:#E11D74;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Câu hỏi</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-2.5 rounded-full bg-[var(--card,#FFFFFF)] border border-[var(--border,#E5E7EB)] overflow-hidden">
+        <div id="hud-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #46178F, #E11D74);"></div>
+      </div>
+
+      <div class="bg-white text-gray-900 rounded-3xl p-5 sm:p-7 shadow-md border border-gray-200 relative space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-2 flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="play-q-label" class="text-xs font-extrabold px-2.5 py-1 rounded-lg" style="background: rgba(236,72,153,0.14); color:#DB2777;">Câu 1</span>
+              <span id="play-q-multiplier-badge" class="hidden text-xs font-black px-2 py-0.5 rounded-lg text-white" style="background:#F59E0B;">x2</span>
+              <span id="play-q-unlimited-badge" class="hidden text-xs font-bold px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">∞</span>
+              <span id="play-q-section-note" class="text-xs text-gray-500 font-medium"></span>
+            </div>
+            <h2 id="play-q-text" class="text-lg sm:text-2xl font-extrabold leading-snug text-gray-900 whitespace-pre-wrap break-words"></h2>
+          </div>
+
+          <div id="play-timer-wrap" class="shrink-0 relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="30" fill="none" stroke="#E5E7EB" stroke-width="6"></circle>
+              <circle id="timer-ring-arc" cx="36" cy="36" r="30" fill="none" stroke="#46178F" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="0"></circle>
+            </svg>
+            <span id="play-timer-number" class="absolute font-black text-lg sm:text-2xl tabular-nums text-gray-900">20</span>
+          </div>
+        </div>
+
+        <div id="play-q-image-wrap" class="hidden pt-1 flex justify-center">
+          <button id="play-q-image-btn" type="button" title="Phóng to" class="group relative min-w-[160px] flex items-center justify-center p-2 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 focus:outline-none">
+            <img id="play-q-image" src="" alt="Ảnh câu hỏi" class="max-h-64 sm:max-h-72 w-auto object-contain block rounded-xl" />
+            <span class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-black/65 text-white opacity-85 group-hover:opacity-100 flex items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div id="play-feedback-banner" class="hidden rounded-2xl overflow-hidden text-white anim-slide-up shadow-md">
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <div id="feedback-icon" class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl font-black shrink-0">✓</div>
+            <div class="min-w-0">
+              <div id="feedback-title" class="font-black text-base sm:text-lg leading-tight">Chính xác!</div>
+              <div id="feedback-subtitle" class="text-xs sm:text-sm text-white/95 font-medium break-words"></div>
+              <div id="feedback-explanation" class="hidden mt-1.5 text-xs sm:text-sm bg-black/15 rounded-xl px-3 py-2 text-white/95 whitespace-pre-wrap"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-pause-autoadvance" type="button" title="Dừng tự chuyển" class="hidden px-3 py-2.5 rounded-xl bg-black/20 hover:bg-black/30 text-white font-bold text-xs transition inline-flex items-center gap-1">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <span>Dừng</span>
+            </button>
+            <button id="btn-next-question" type="button" class="btn-3d px-5 py-2.5 rounded-xl bg-white text-gray-900 font-black text-sm shadow-sm hover:bg-gray-50">Tiếp →</button>
+          </div>
+        </div>
+        <div id="autoadvance-bar-wrap" class="hidden h-1.5 w-full bg-black/20">
+          <div id="autoadvance-bar-fill" class="h-full bg-white/85"></div>
+        </div>
+      </div>
+
+      <div id="play-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+      <div id="play-bottom-nav" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button id="btn-prev-question" type="button" class="px-4 py-2 rounded-xl border border-[var(--border,#E5E7EB)] bg-[var(--card,#FFFFFF)] text-xs sm:text-sm font-bold hover:opacity-85 transition inline-flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Trước</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="btn-skip-next-question" type="button" class="px-4 py-2 rounded-xl border border-[var(--border,#E5E7EB)] bg-[var(--card,#FFFFFF)] text-xs sm:text-sm font-bold hover:opacity-85 transition inline-flex items-center gap-1.5">
+            <span>Sau</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button id="btn-submit-exam-now" type="button" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm text-white transition hover:opacity-90 inline-flex items-center gap-1.5" style="background:#46178F;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            <span>Nộp bài</span>
+          </button>
+        </div>
+      </div>
+    </section>

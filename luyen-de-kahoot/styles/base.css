@@ -1,0 +1,432 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--background, #F6F7FB);
+  color: var(--foreground, #111827);
+}
+
+/* Resilient theme-aware sticky header */
+.surface-header {
+  background-color: var(--card, #FFFFFF);
+  border-bottom: 1px solid var(--border, #E5E7EB);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+/* Tactile Kahoot 3D buttons */
+.btn-3d {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms ease, filter 120ms ease;
+  position: relative;
+}
+.btn-3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.btn-kahoot-primary {
+  background: #46178F;
+  color: #FFFFFF;
+  border: 1px solid #46178F;
+  border-bottom-color: #2B0D59;
+  box-shadow: inset 0 -3px 0 #2B0D59;
+}
+.btn-kahoot-primary:active:not(:disabled) {
+  box-shadow: inset 0 -1px 0 #2B0D59;
+  transform: translateY(2px);
+}
+
+.btn-kahoot-green {
+  background: #26890C;
+  color: #FFFFFF;
+  border: 1px solid #26890C;
+  border-bottom-color: #185A07;
+  box-shadow: inset 0 -3px 0 #185A07;
+}
+.btn-kahoot-green:active:not(:disabled) {
+  box-shadow: inset 0 -1px 0 #185A07;
+  transform: translateY(2px);
+}
+
+.btn-kahoot-pink {
+  background: #E11D74;
+  color: #FFFFFF;
+  border: 1px solid #E11D74;
+  border-bottom-color: #9D1350;
+  box-shadow: inset 0 -3px 0 #9D1350;
+}
+.btn-kahoot-pink:active:not(:disabled) {
+  box-shadow: inset 0 -1px 0 #9D1350;
+  transform: translateY(2px);
+}
+
+/* Toggle Switch */
+.toggle-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  position: relative;
+  transition: background 180ms ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.toggle-track.on {
+  background: #E11D74;
+}
+.toggle-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.toggle-track.on .toggle-knob {
+  transform: translateX(20px);
+}
+
+/* Shared Micro-Animations */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-slide-up {
+  animation: slideUpFade 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* =========================================================================
+   LEFT AZOTA-STYLE SIDEBAR & EXAM FOCUS MODE
+   ========================================================================= */
+:root {
+  --sidebar-w: 76px;
+  --sidebar-top: #273496;
+  --sidebar-mid: #31258F;
+  --sidebar-bot: #46178F;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  z-index: 30;
+  background: linear-gradient(180deg, var(--sidebar-top) 0%, var(--sidebar-mid) 55%, var(--sidebar-bot) 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0 16px;
+  user-select: none;
+}
+
+.app-corner-fillet {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  width: 24px;
+  height: 24px;
+  z-index: 29;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 100%, transparent 23.5px, var(--sidebar-top) 24px);
+}
+
+.app-main-wrap {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  transition: margin-left 180ms ease;
+}
+
+.sidebar-brand {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #5B21B6 0%, #E11D74 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  flex-shrink: 0;
+}
+.sidebar-brand:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(225, 29, 116, 0.4);
+}
+
+.sidebar-divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  margin: 12px 0;
+  flex-shrink: 0;
+}
+
+.sidebar-nav {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.sidebar-nav .nav-tab {
+  position: relative;
+  margin-left: 10px;
+  width: calc(100% - 10px);
+  height: 52px;
+  padding: 0 10px 0 0;
+  border: 0;
+  border-radius: 26px 0 0 26px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.sidebar-nav .nav-tab:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.sidebar-nav .nav-tab.is-active {
+  background: var(--background, #F6F7FB);
+  color: var(--sidebar-top);
+}
+
+.sidebar-nav .nav-tab.is-active::before,
+.sidebar-nav .nav-tab.is-active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.sidebar-nav .nav-tab.is-active::before {
+  top: -18px;
+  background: radial-gradient(circle at 0 0, transparent 17.5px, var(--background, #F6F7FB) 18px);
+}
+
+.sidebar-nav .nav-tab.is-active::after {
+  bottom: -18px;
+  background: radial-gradient(circle at 0 100%, transparent 17.5px, var(--background, #F6F7FB) 18px);
+}
+
+.sidebar-badge {
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #E11D74;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.sidebar-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.sidebar-action-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.sidebar-action-btn:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+}
+
+.sidebar-action-btn.is-active {
+  box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 5px rgba(225, 29, 116, 0.55);
+}
+
+.sidebar-tooltip {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #1E1B4B;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 45;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.sidebar-brand:hover .sidebar-tooltip,
+.sidebar-nav .nav-tab:hover .sidebar-tooltip,
+.sidebar-action-btn:hover .sidebar-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Mobile bottom dock (< 768px) */
+@media (max-width: 767px) {
+  .app-corner-fillet {
+    display: none;
+  }
+  .app-sidebar {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 62px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 4px 10px;
+    background: linear-gradient(90deg, var(--sidebar-top) 0%, var(--sidebar-bot) 100%);
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.16);
+  }
+  .sidebar-brand,
+  .sidebar-divider,
+  .sidebar-tooltip {
+    display: none !important;
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding-top: 0;
+    gap: 2px;
+  }
+  .sidebar-nav .nav-tab {
+    margin-left: 0;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 14px;
+  }
+  .sidebar-nav .nav-tab.is-active::before,
+  .sidebar-nav .nav-tab.is-active::after {
+    display: none;
+  }
+  .sidebar-badge {
+    top: 2px;
+    right: 2px;
+  }
+  .sidebar-footer {
+    width: auto;
+    flex-direction: row;
+    gap: 6px;
+    padding-left: 8px;
+    margin-left: 4px;
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .sidebar-action-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .app-main-wrap {
+    margin-left: 0;
+    padding-bottom: 74px;
+  }
+}
+
+/* Exam Focus Mode: hide non-exam chrome while taking quiz */
+body.exam-focus-mode .app-sidebar,
+body.exam-focus-mode .app-corner-fillet {
+  display: none !important;
+}
+
+body.exam-focus-mode .app-main-wrap {
+  margin-left: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body.exam-focus-mode #app-main {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+body.exam-focus-mode #play-q-section-note {
+  display: none;
+}
+
+/* =========================================================================
+   EDITOR FOCUS MODE (Ẩn thanh điều hướng, mở rộng tối đa khung Soạn đề)
+   ========================================================================= */
+body.editor-focus-mode .app-sidebar,
+body.editor-focus-mode .app-corner-fillet {
+  display: none !important;
+}
+
+body.editor-focus-mode .app-main-wrap {
+  margin-left: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body.editor-focus-mode #app-main {
+  max-width: 100%;
+  padding: 0;
+}

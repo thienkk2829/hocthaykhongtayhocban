@@ -1,0 +1,37 @@
+<!-- MODAL 6: EXAM DETAIL & PROGRESS CHART -->
+  <div id="modal-exam-detail" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[var(--card,#FFFFFF)] border border-[var(--border,#E5E7EB)] rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl anim-slide-up">
+      <div class="px-5 py-4 border-b border-[var(--border,#E5E7EB)] flex items-start justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <h3 id="med-title" class="font-black text-base sm:text-lg truncate">Chi tiết bộ đề</h3>
+          <div id="med-meta" class="text-xs text-[var(--muted-foreground,#64748B)] font-medium flex flex-wrap items-center gap-x-2 gap-y-0.5"></div>
+        </div>
+        <button id="med-close-btn" type="button" title="Đóng" class="w-8 h-8 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] flex items-center justify-center hover:opacity-80 shrink-0">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="med-summary-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        <div id="med-chart-box"></div>
+        <div class="space-y-2">
+          <h4 class="font-extrabold text-sm">Lịch sử hoàn thành</h4>
+          <div id="med-history-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-[var(--border,#E5E7EB)] flex flex-wrap items-center justify-between gap-2 bg-[var(--background,#F6F7FB)]">
+        <button id="med-clear-history-btn" type="button" class="hidden h-9 px-3 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-500/10 transition inline-flex items-center gap-1.5"></button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="med-edit-btn" type="button" class="h-9 px-4 rounded-xl border border-[var(--border,#E5E7EB)] bg-[var(--card,#FFFFFF)] text-xs font-bold hover:opacity-85 transition inline-flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Soạn đề</span>
+          </button>
+          <button id="med-play-btn" type="button" class="btn-3d btn-kahoot-green h-9 px-5 rounded-xl font-extrabold text-xs inline-flex items-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Luyện đề</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
