@@ -14,6 +14,14 @@
       window.location.replace('/');
     })();
   </script>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": { "href_matches": "/*" },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body>
   <div id="qp-cute-loader" role="status" aria-live="polite" aria-label="Đang tải trang">

@@ -12,6 +12,14 @@
   <script>
     window.location.replace("/dashboard.html" + window.location.search + window.location.hash);
   </script>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": { "href_matches": "/*" },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body>  <script src="/src/features/account/profileSettings.js"></script>
 <script id="qp-mobile-nav-autohide-script">

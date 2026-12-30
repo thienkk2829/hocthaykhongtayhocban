@@ -20,6 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/src/core/supabase.js"></script>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": { "href_matches": "/*" },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body data-page="home" class="bg-[var(--background,#F6F7FB)] text-[var(--foreground,#111827)] min-h-screen antialiased">
   <div id="qp-cute-loader" role="status" aria-live="polite" aria-label="Đang tải trang">
@@ -173,7 +181,7 @@
       const img = srcAvatar.querySelector('img');
       if (img) {
         if (!avEl.querySelector('img') || avEl.querySelector('img').src !== img.src) {
-          avEl.innerHTML = `<img src="${img.src}" alt="Avatar" />`;
+          avEl.innerHTML = `<img decoding="async" src="${img.src}" alt="Avatar" />`;
         }
       } else {
         const initials = srcAvatar.textContent.trim() || nameText.slice(0, 2).toUpperCase();
@@ -545,7 +553,7 @@
     syncingAvt = true;
     avEl.style.setProperty('padding', '0', 'important');
     avEl.style.setProperty('overflow', 'hidden', 'important');
-    avEl.innerHTML = `<img data-qp-avt="1" src="${url}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:9999px;display:block;" />`;
+    avEl.innerHTML = `<img decoding="async" data-qp-avt="1" src="${url}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:9999px;display:block;" />`;
     syncingAvt = false;
   }
 

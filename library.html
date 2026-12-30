@@ -20,6 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/src/core/supabase.js"></script>
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": { "href_matches": "/*" },
+    "eagerness": "moderate"
+  }]
+}
+</script>
 </head>
 <body data-page="library" class="bg-[var(--background,#F6F7FB)] text-[var(--foreground,#111827)] min-h-screen antialiased">
   <div id="qp-cute-loader" role="status" aria-live="polite" aria-label="Đang tải trang">
