@@ -83,6 +83,7 @@ window.__qpRvT = function (key) {
         const _guestName = String(window.__qpGuestName || (function () { try { return sessionStorage.getItem('qp_guest_name') || ''; } catch (_) { return ''; } })()).trim();
         const saved = recordExamAttempt(g.examId, {
           completedAt: Date.now(),
+          playerAvatar: (!_guestName && _activeU && (_activeU.avatarDataUrl || _activeU.avatar)) ? (_activeU.avatarDataUrl || _activeU.avatar) : '',
           total,
           correct,
           wrong: total - correct,

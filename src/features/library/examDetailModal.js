@@ -241,6 +241,12 @@
     if (count === 0) {
       el.medHistoryList.innerHTML = `<div class="text-xs text-center py-4 text-[var(--muted-foreground,#64748B)]">Chưa có lịch sử hoàn thành nào.</div>`;
     } else {
+      const _curUser = (window.QuizPop && window.QuizPop.store && typeof window.QuizPop.store.getActiveUser === 'function')
+        ? window.QuizPop.store.getActiveUser()
+        : null;
+      const _curName = _curUser ? String(_curUser.displayName || _curUser.username || '').trim().toLowerCase() : '';
+      const defaultWhiteAvatarSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
       el.medHistoryList.innerHTML = attempts
         .map((a, i) => ({ a, num: i + 1, prev: i > 0 ? attempts[i - 1] : null }))
         .reverse()
@@ -249,27 +255,58 @@
           let deltaBadge = '';
           if (prev) {
             const d = a.accuracy - prev.accuracy;
-            if (d > 0) deltaBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded inline-flex items-center gap-0.5" style="background:rgba(38,137,12,0.12);color:#26890C;">${icon('trendUp', 11)}<span>+${d}%</span></span>`;
-            else if (d < 0) deltaBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded inline-flex items-center gap-0.5" style="background:rgba(226,27,60,0.11);color:#E21B3C;">${icon('trendDown', 11)}<span>${d}%</span></span>`;
-            else deltaBadge = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-500/10 text-slate-500">0%</span>`;
+            if (d > 0) deltaBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md inline-flex items-center gap-0.5" style="background:rgba(38,137,12,0.12);color:#26890C;white-space:nowrap;">${icon('trendUp', 11)}<span>+${d}%</span></span>`;
+            else if (d < 0) deltaBadge = `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md inline-flex items-center gap-0.5" style="background:rgba(226,27,60,0.11);color:#E21B3C;white-space:nowrap;">${icon('trendDown', 11)}<span>${d}%</span></span>`;
+            else deltaBadge = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-500/10 text-slate-500" style="white-space:nowrap;">0%</span>`;
           }
+
+          const pName = String(a.playerName || '').trim();
+          let avatarUrl = '';
+          if (!a.isGuest) {
+            avatarUrl = a.playerAvatar || '';
+            if (!avatarUrl && _curUser && (_curUser.avatarDataUrl || _curUser.avatar)) {
+              if (!pName || pName.toLowerCase() === _curName) {
+                avatarUrl = _curUser.avatarDataUrl || _curUser.avatar;
+              }
+            }
+          }
+          const avatarHtml = (!a.isGuest && avatarUrl)
+            ? `<img src="${escapeHtml(avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">`
+            : defaultWhiteAvatarSvg;
+
+          const displayName = pName || (a.isGuest ? 'Khách' : 'Người dùng');
+
           return `
-            <div class="px-3.5 py-2.5 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-7 h-7 rounded-lg font-black text-[11px] flex items-center justify-center shrink-0 text-white" style="background:#46178F;">#${num}</span>
-                <div class="min-w-0">
-                  <div class="font-bold text-[var(--foreground,#111827)] flex items-center gap-1.5 flex-wrap">${a.playerName ? `<span>${escapeHtml(a.playerName)}</span>` : ''}${a.isGuest ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FCE7F3] text-[#BE185D]">Kh\u00e1ch</span>' : ''}<span class="font-semibold text-[var(--muted-foreground,#64748B)]">${escapeHtml(formatDateTime(a.completedAt))}</span></div>
-                  <div class="text-[11px] text-[var(--muted-foreground,#64748B)] flex flex-wrap items-center gap-1.5">
-                    <span>Đúng ${a.correct}/${a.total}</span>
-                    <span>•</span>
-                    <span>${a.score.toLocaleString('vi-VN')} điểm</span>
-                    ${a.durationSec > 0 ? `<span>•</span><span>${formatClock(a.durationSec)}</span>` : ''}
+            <div class="rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] text-xs" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                  <div style="width:38px;height:38px;border-radius:9999px;background:#FFFFFF;border:1.5px solid #E2E8F0;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 1px 2px rgba(15,23,42,0.05);">
+                    ${avatarHtml}
+                  </div>
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.3;">
+                      <span class="font-bold text-[var(--foreground,#111827)] truncate" style="font-size:13px;">${escapeHtml(displayName)}</span>
+                      ${a.isGuest ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FCE7F3] text-[#BE185D]" style="line-height:1.1;">Khách</span>' : ''}
+                    </div>
+                    <div class="text-[11px] font-medium text-[var(--muted-foreground,#64748B)]" style="margin-top:2px;">
+                      ${escapeHtml(formatDateTime(a.completedAt))}
+                    </div>
                   </div>
                 </div>
+                <span class="font-black text-[11px] text-white" style="background:#46178F;padding:3px 8px;border-radius:8px;line-height:1.25;flex-shrink:0;">#${num}</span>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${deltaBadge}
-                <span class="font-black text-xs px-2.5 py-1 rounded-lg text-white tabular-nums" style="background:${col};">${a.accuracy}%</span>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px dashed rgba(148,163,184,0.28);">
+                <div class="text-[11px] text-[var(--muted-foreground,#64748B)]" style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;">
+                  <span>Đúng ${a.correct}/${a.total}</span>
+                  <span>•</span>
+                  <span>${a.score.toLocaleString('vi-VN')} điểm</span>
+                  ${a.durationSec > 0 ? `<span>•</span><span>${formatClock(a.durationSec)}</span>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                  ${deltaBadge}
+                  <span class="font-black text-xs text-white tabular-nums" style="background:${col};padding:3px 9px;border-radius:8px;line-height:1.25;white-space:nowrap;">${a.accuracy}%</span>
+                </div>
               </div>
             </div>`;
         }).join('');
