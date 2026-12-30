@@ -168,7 +168,10 @@ QUY TẮC BẮT BUỘC:
 - Giữ nguyên các dòng tiêu đề phần (ví dụ: PHẦN 1. ..., PHẦN II. ...) nếu đề gốc có.
 - Giữ nguyên ngôn ngữ gốc của câu hỏi/đáp án (tiếng Việt, tiếng Trung, tiếng Anh...), không tự ý dịch.
 - Giữa các câu cách nhau 1 dòng trống.
-- Nếu đề gốc để bảng đáp án ở cuối bài, hãy tự ghép đáp án vào từng câu tương ứng theo đúng định dạng trên.`;
+- XỬ LÝ THÔNG MINH THEO 3 TRƯỜNG HỢP ĐẦU VÀO:
+  1) Đề thi thô ĐÃ CÓ đáp án (hoặc có bảng đáp án ở cuối bài): giữ nguyên đáp án gốc, tự ghép vào từng câu theo đúng 4 định dạng trên.
+  2) Đề thi thô CHƯA CÓ đáp án: tự phân tích kiến thức, xác định chính xác đáp án đúng cho từng câu rồi đánh dấu * hoặc ghi dòng "Đáp án:" đúng định dạng.
+  3) Tài liệu học tập / bài giảng / ghi chú / văn bản thông tin thô (chưa phải câu hỏi): đọc kỹ toàn bộ nội dung, bao quát ĐẦY ĐỦ mọi ý chính, khái niệm, công thức, chi tiết quan trọng và TỰ TẠO bộ câu hỏi ôn tập (kết hợp linh hoạt Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Sắp xếp trình tự nếu phù hợp) để đảm bảo người học ôn đủ kiến thức không sót ý nào.`;
 
         btnAi.addEventListener('click', async () => {
           if (btnAi.disabled) return;
@@ -194,7 +197,7 @@ QUY TẮC BẮT BUỘC:
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: AI_SYSTEM_PROMPT }] },
                 contents: [{ role: 'user', parts: [{ text: rawText }] }],
-                generationConfig: { temperature: 0.1 }
+                generationConfig: { temperature: 0.25 }
               })
             });
             const data = await resp.json();
