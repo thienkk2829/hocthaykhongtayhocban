@@ -47,7 +47,7 @@
     '/src/effects/confetti.js',
     '/src/shared/dom.js',
     '/src/shared/icons.js',
-    '/src/features/library/examDetailModal.js?v=20261231-5',
+    '/src/features/library/examDetailModal.js?v=20261231-7',
     '/src/features/library/examSettings.js',
     '/src/features/editor/questionModal.js',
     '/src/features/editor/editorView.js',
