@@ -2061,22 +2061,37 @@
       window.__qpAllowExplicitSave = false;
     }
 
-    showToast('Đã lưu bộ đề!', 'success');
-    setTimeout(() => {
-      let targetUrl = '/dashboard.html';
+    showToast('\u0110ang \u0111\u1ed3ng b\u1ed9 b\u1ed9 \u0111\u1ec1...', 'info');
+    (async () => {
       try {
-        const saved = sessionStorage.getItem(RETURN_KEY);
-        if (saved && !isEditorUrl(saved.split('?')[0])) {
-          targetUrl = saved;
-        } else if (document.referrer) {
-          const ref = new URL(document.referrer, window.location.origin);
-          if (ref.origin === window.location.origin && !isEditorUrl(ref.pathname)) {
-            targetUrl = ref.pathname + ref.search + ref.hash;
-          }
+        if (typeof store.flushPendingExamSave === 'function') {
+          await store.flushPendingExamSave();
         }
-      } catch (_) {}
-      window.location.href = targetUrl;
-    }, 280);
+        const sbApi = (window.QuizPop && window.QuizPop.supabase) || window.QPSupabase;
+        if (sbApi && typeof sbApi.saveVault === 'function') {
+          const cleanLib = (st.library || []).filter(e => e && !e.isSharedReadOnly);
+          await sbApi.saveVault(cleanLib, Array.isArray(st.history) ? st.history : []);
+        }
+      } catch (err) {
+        console.warn('[SaveVaultBeforeRedirect]', err);
+      }
+      showToast('\u0110\u00e3 l\u01b0u b\u1ed9 \u0111\u1ec1!', 'success');
+      setTimeout(() => {
+        let targetUrl = '/dashboard.html';
+        try {
+          const saved = sessionStorage.getItem(RETURN_KEY);
+          if (saved && !isEditorUrl(saved.split('?')[0])) {
+            targetUrl = saved;
+          } else if (document.referrer) {
+            const ref = new URL(document.referrer, window.location.origin);
+            if (ref.origin === window.location.origin && !isEditorUrl(ref.pathname)) {
+              targetUrl = ref.pathname + ref.search + ref.hash;
+            }
+          }
+        } catch (_) {}
+        window.location.href = targetUrl;
+      }, 250);
+    })();
   }, true);
 })();
 
