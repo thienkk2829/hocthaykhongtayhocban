@@ -65,7 +65,7 @@
     </div>
     <div class="qp-loader-bar"><div class="qp-loader-bar-fill"></div></div>
     <div class="qp-loader-text">
-      <span>Đang mở trang</span><span class="qp-loader-dots"><span>.</span><span>.</span><span>.</span></span>
+      <span data-qp-loader-label>Đang mở trang</span><span class="qp-loader-dots"><span>.</span><span>.</span><span>.</span></span><script>(function(){try{var l=localStorage.getItem("qp_lang")||localStorage.getItem("quizpop_lang")||localStorage.getItem("lang")||"";if(!l){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/lang/i.test(k)){var v=(localStorage.getItem(k)||"").trim().toLowerCase();if(v==="zh"||v==="cn"||v==="cs"||v==="vi"){l=v;break;}}}}var el=document.querySelector("[data-qp-loader-label]");if(el){if(l==="zh"||l==="cn")el.textContent="正在加载页面";else if(l==="cs")el.textContent="Načítání stránky";}}catch(_){}})();</script>
     </div>
   </div>
   <canvas id="confetti-canvas"></canvas>
