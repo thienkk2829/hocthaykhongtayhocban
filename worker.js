@@ -60,7 +60,7 @@ export default {
 
     if (/\.(png|jpg|jpeg|webp|gif|svg|ico|mp3|wav|ogg|woff|woff2|ttf)$/.test(pathname)) {
       newHeaders.set('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
-    } else if (/\.(css|js)$/.test(pathname)) {
+    } else if (/\.(css|js)$/.test(pathname) || pathname.startsWith('/partials/')) {
       newHeaders.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
     } else {
       newHeaders.set('Cache-Control', 'no-cache');

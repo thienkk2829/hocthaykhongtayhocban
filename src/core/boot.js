@@ -77,7 +77,9 @@
   const htmlList = await Promise.all(
     slots.map(async (slot) => {
       const url = slot.getAttribute('data-include');
-      const res = await fetch(url, { cache: 'no-cache' });
+      const isLocal = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) || window.location.protocol === 'file:';
+      const fetchUrl = isLocal ? url : url.replace(/\.html$/i, '');
+      const res = await fetch(fetchUrl);
       if (!res.ok) throw new Error(`Khong tai duoc ${url} (${res.status})`);
       return res.text();
     })
@@ -111,9 +113,7 @@
     });
   }
 
-  for (const src of SCRIPTS) {
-    await loadScript(src);
-  }
+  await Promise.all(SCRIPTS.map((src) => loadScript(src)));
 
   document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
   if (appMainEl) appMainEl.style.visibility = '';
