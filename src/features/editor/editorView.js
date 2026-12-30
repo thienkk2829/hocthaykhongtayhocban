@@ -173,31 +173,194 @@ QUY TẮC BẮT BUỘC:
   2) Đề thi thô CHƯA CÓ đáp án: tự phân tích kiến thức, xác định chính xác đáp án đúng cho từng câu rồi đánh dấu * hoặc ghi dòng "Đáp án:" đúng định dạng.
   3) Tài liệu học tập / bài giảng / ghi chú / văn bản thông tin thô (chưa phải câu hỏi): đọc kỹ toàn bộ nội dung, bao quát ĐẦY ĐỦ mọi ý chính, khái niệm, công thức, chi tiết quan trọng và TỰ TẠO bộ câu hỏi ôn tập (kết hợp linh hoạt Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Sắp xếp trình tự nếu phù hợp) để đảm bảo người học ôn đủ kiến thức không sót ý nào.`;
 
+        const showAiLoading = (msg) => {
+          let ov = document.getElementById('qp-ai-loading-overlay');
+          if (!ov) {
+            if (!document.getElementById('qp-ai-anim-style')) {
+              const st = document.createElement('style');
+              st.id = 'qp-ai-anim-style';
+              st.textContent = '@keyframes qpAiBar{0%{transform:translateX(-100%)}50%{transform:translateX(60%)}100%{transform:translateX(220%)}}@keyframes qpAiSpin{to{transform:rotate(360deg)}}';
+              document.head.appendChild(st);
+            }
+            ov = document.createElement('div');
+            ov.id = 'qp-ai-loading-overlay';
+            ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+            ov.innerHTML = `
+              <div style="width:100%;max-width:360px;background:var(--card,#FFFFFF);color:var(--foreground,#111827);border:1px solid var(--border,#E5E7EB);border-radius:20px;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,0.22);text-align:center;">
+                <div style="width:44px;height:44px;margin:0 auto 12px;border-radius:50%;border:3.5px solid rgba(70,23,143,0.18);border-top-color:#E11D74;animation:qpAiSpin 0.85s linear infinite;"></div>
+                <div id="qp-ai-loading-title" style="font-weight:800;font-size:15px;margin-bottom:6px;"></div>
+                <div style="font-size:12px;color:var(--muted-foreground,#64748B);margin-bottom:14px;">Quá trình này có thể mất 10–30 giây tùy độ dài nội dung...</div>
+                <div style="width:100%;height:7px;background:rgba(148,163,184,0.22);border-radius:999px;overflow:hidden;">
+                  <div style="width:45%;height:100%;background:linear-gradient(90deg,#46178F,#E11D74);border-radius:999px;animation:qpAiBar 1.35s ease-in-out infinite;"></div>
+                </div>
+              </div>`;
+            document.body.appendChild(ov);
+          }
+          const t = ov.querySelector('#qp-ai-loading-title');
+          if (t) t.textContent = msg || 'AI đang phân tích và tạo đề...';
+          ov.style.display = 'flex';
+        };
+
+        const hideAiLoading = () => {
+          const ov = document.getElementById('qp-ai-loading-overlay');
+          if (ov) ov.style.display = 'none';
+        };
+
+        const openAiConfigModal = () => new Promise((resolve) => {
+          const old = document.getElementById('qp-ai-config-modal');
+          if (old) old.remove();
+
+          const ov = document.createElement('div');
+          ov.id = 'qp-ai-config-modal';
+          ov.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,0.52);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+          ov.innerHTML = `
+            <div style="width:100%;max-width:440px;background:var(--card,#FFFFFF);color:var(--foreground,#111827);border:1px solid var(--border,#E5E7EB);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.24);">
+              <div style="padding:16px 20px;border-bottom:1px solid var(--border,#E5E7EB);display:flex;align-items:center;justify-content:space-between;">
+                <div style="font-weight:900;font-size:15px;">✨ Tùy chọn AI tạo & lọc đề</div>
+                <button type="button" id="qp-ai-cfg-close" style="width:30px;height:30px;border-radius:10px;border:1px solid var(--border,#E5E7EB);background:var(--background,#F6F7FB);cursor:pointer;font-weight:700;">✕</button>
+              </div>
+              <div style="padding:16px 20px;display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow-y:auto;">
+                <label id="qp-ai-opt-default" style="display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:2px solid #E11D74;background:rgba(225,29,116,0.05);cursor:pointer;">
+                  <input type="radio" name="qp-ai-mode" value="default" checked style="margin-top:3px;accent-color:#E11D74;" />
+                  <div>
+                    <div style="font-weight:800;font-size:13.5px;">1. Mặc định (Tự động)</div>
+                    <div style="font-size:12px;color:var(--muted-foreground,#64748B);margin-top:2px;">Chuẩn hóa đề thô (giữ đáp án có sẵn hoặc tự giải) hoặc tự động tạo câu hỏi từ tài liệu.</div>
+                  </div>
+                </label>
+
+                <label id="qp-ai-opt-custom" style="display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:1.5px solid var(--border,#E5E7EB);background:var(--background,#F6F7FB);cursor:pointer;">
+                  <input type="radio" name="qp-ai-mode" value="custom" style="margin-top:3px;accent-color:#E11D74;" />
+                  <div style="flex:1;">
+                    <div style="font-weight:800;font-size:13.5px;">2. Chọn bố cục đề (Cho tài liệu / bài học)</div>
+                    <div style="font-size:12px;color:var(--muted-foreground,#64748B);margin-top:2px;">Tự chọn số lượng câu hỏi cho từng dạng đề web hỗ trợ.</div>
+                  </div>
+                </label>
+
+                <div id="qp-ai-custom-box" style="display:none;padding:14px;border-radius:14px;border:1px solid var(--border,#E5E7EB);background:var(--background,#F6F7FB);flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                    <span style="font-weight:700;">Trắc nghiệm (A. B. C. D.)</span>
+                    <input id="qp-ai-cnt-mcq" type="number" min="0" max="50" value="5" style="width:68px;padding:5px 8px;border-radius:8px;border:1px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);text-align:center;font-weight:700;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                    <span style="font-weight:700;">Đúng / Sai đơn (2 ý)</span>
+                    <input id="qp-ai-cnt-tf2" type="number" min="0" max="50" value="2" style="width:68px;padding:5px 8px;border-radius:8px;border:1px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);text-align:center;font-weight:700;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                    <span style="font-weight:700;">Đúng / Sai 4 ý (A) B) C) D))</span>
+                    <input id="qp-ai-cnt-tf4" type="number" min="0" max="50" value="2" style="width:68px;padding:5px 8px;border-radius:8px;border:1px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);text-align:center;font-weight:700;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                    <span style="font-weight:700;">Trả lời ngắn</span>
+                    <input id="qp-ai-cnt-short" type="number" min="0" max="50" value="2" style="width:68px;padding:5px 8px;border-radius:8px;border:1px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);text-align:center;font-weight:700;" />
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                    <span style="font-weight:700;">Sắp xếp trình tự</span>
+                    <input id="qp-ai-cnt-order" type="number" min="0" max="50" value="1" style="width:68px;padding:5px 8px;border-radius:8px;border:1px solid var(--border,#CBD5E1);background:var(--card,#FFFFFF);text-align:center;font-weight:700;" />
+                  </div>
+                  <div style="padding-top:8px;border-top:1px dashed var(--border,#CBD5E1);display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;color:#E11D74;">
+                    <span>Tổng số câu sẽ tạo:</span>
+                    <span id="qp-ai-cnt-total">12 câu</span>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:12px 20px;border-top:1px solid var(--border,#E5E7EB);display:flex;justify-content:flex-end;gap:8px;background:var(--background,#F6F7FB);">
+                <button type="button" id="qp-ai-cfg-cancel" style="padding:8px 14px;border-radius:10px;border:1px solid var(--border,#E5E7EB);background:var(--card,#FFFFFF);font-weight:700;font-size:13px;cursor:pointer;">Hủy</button>
+                <button type="button" id="qp-ai-cfg-run" style="padding:8px 16px;border-radius:10px;border:none;background:#E11D74;color:#FFFFFF;font-weight:800;font-size:13px;cursor:pointer;">✨ Bắt đầu chạy AI</button>
+              </div>
+            </div>`;
+          document.body.appendChild(ov);
+
+          const radios = ov.querySelectorAll('input[name="qp-ai-mode"]');
+          const customBox = ov.querySelector('#qp-ai-custom-box');
+          const optDef = ov.querySelector('#qp-ai-opt-default');
+          const optCus = ov.querySelector('#qp-ai-opt-custom');
+          const inputs = ['mcq', 'tf2', 'tf4', 'short', 'order'].map(k => ov.querySelector('#qp-ai-cnt-' + k));
+          const totalEl = ov.querySelector('#qp-ai-cnt-total');
+
+          const updateTotal = () => {
+            const sum = inputs.reduce((acc, inp) => acc + Math.max(0, parseInt(inp.value, 10) || 0), 0);
+            totalEl.textContent = sum + ' câu';
+            return sum;
+          };
+          inputs.forEach(inp => inp.addEventListener('input', updateTotal));
+
+          const syncModeUI = () => {
+            const mode = ov.querySelector('input[name="qp-ai-mode"]:checked').value;
+            const isCus = mode === 'custom';
+            customBox.style.display = isCus ? 'flex' : 'none';
+            optDef.style.borderColor = isCus ? 'var(--border,#E5E7EB)' : '#E11D74';
+            optDef.style.background = isCus ? 'var(--background,#F6F7FB)' : 'rgba(225,29,116,0.05)';
+            optCus.style.borderColor = isCus ? '#E11D74' : 'var(--border,#E5E7EB)';
+            optCus.style.background = isCus ? 'rgba(225,29,116,0.05)' : 'var(--background,#F6F7FB)';
+          };
+          radios.forEach(r => r.addEventListener('change', syncModeUI));
+
+          const close = (val) => { ov.remove(); resolve(val); };
+          ov.querySelector('#qp-ai-cfg-close').addEventListener('click', () => close(null));
+          ov.querySelector('#qp-ai-cfg-cancel').addEventListener('click', () => close(null));
+          ov.addEventListener('click', (ev) => { if (ev.target === ov) close(null); });
+          ov.querySelector('#qp-ai-cfg-run').addEventListener('click', () => {
+            const mode = ov.querySelector('input[name="qp-ai-mode"]:checked').value;
+            if (mode === 'custom') {
+              const counts = {
+                mcq: Math.max(0, parseInt(inputs[0].value, 10) || 0),
+                tf2: Math.max(0, parseInt(inputs[1].value, 10) || 0),
+                tf4: Math.max(0, parseInt(inputs[2].value, 10) || 0),
+                short: Math.max(0, parseInt(inputs[3].value, 10) || 0),
+                order: Math.max(0, parseInt(inputs[4].value, 10) || 0)
+              };
+              const total = counts.mcq + counts.tf2 + counts.tf4 + counts.short + counts.order;
+              if (total <= 0) {
+                alert('Vui lòng nhập ít nhất 1 câu hỏi muốn tạo.');
+                return;
+              }
+              close({ mode: 'custom', counts, total });
+            } else {
+              close({ mode: 'default' });
+            }
+          });
+        });
+
         btnAi.addEventListener('click', async () => {
           if (btnAi.disabled) return;
           const ta = document.getElementById('exam-editor-textarea') || document.querySelector('#view-editor textarea');
           if (!ta) return;
           const rawText = ta.value.trim();
           if (!rawText) {
-            alert('Vui lòng dán nội dung đề thô vào khung soạn đề bên dưới trước khi bấm AI Lọc đề.');
+            alert('Vui lòng dán nội dung đề thô hoặc tài liệu vào khung soạn đề bên dưới trước khi bấm AI Lọc đề.');
             ta.focus();
             return;
           }
 
+          const cfg = await openAiConfigModal();
+          if (!cfg) return;
+
           const model = 'gemini-3.5-flash-lite';
+          const origBtnText = btnAi.textContent;
           btnAi.disabled = true;
-          btnAi.textContent = '⏳ Đang lọc đề...';
+          btnAi.textContent = '⏳ Đang chạy AI...';
+          showAiLoading(cfg.mode === 'custom' ? `AI đang tạo ${cfg.total} câu hỏi theo bố cục...` : 'AI đang phân tích và lọc đề...');
 
           try {
-            const url = `/api/ai?model=${encodeURIComponent(model)}`;
+            let userPrompt = rawText;
+            if (cfg.mode === 'custom') {
+              const reqLines = [];
+              if (cfg.counts.mcq > 0) reqLines.push(`- ${cfg.counts.mcq} câu Trắc nghiệm (A. B. C. D., có dấu * trước đáp án đúng)`);
+              if (cfg.counts.tf2 > 0) reqLines.push(`- ${cfg.counts.tf2} câu Đúng / Sai đơn (CHỈ CÓ ĐÚNG 2 ý A) và B), có dấu * trước nhận định đúng)`);
+              if (cfg.counts.tf4 > 0) reqLines.push(`- ${cfg.counts.tf4} câu Đúng / Sai 4 ý (CÓ ĐỦ 4 ý A) B) C) D), có dấu * trước các nhận định đúng)`);
+              if (cfg.counts.short > 0) reqLines.push(`- ${cfg.counts.short} câu Trả lời ngắn (không có A/B/C/D, có dòng "Đáp án: ...")`);
+              if (cfg.counts.order > 0) reqLines.push(`- ${cfg.counts.order} câu Sắp xếp trình tự (A. B. C. D. không có dấu *, dòng dưới ghi "Đáp án: ..." cách nhau bởi " – ")`);
+              userPrompt = `YÊU CẦU BỐ CỤC BẮT BUỘC: Dựa trên tài liệu bên dưới, hãy tạo TỔNG CỘNG ĐÚNG ${cfg.total} câu hỏi phủ đầy đủ kiến thức quan trọng, chia đúng số lượng từng dạng như sau:\n${reqLines.join('\n')}\n\nNỘI DUNG TÀI LIỆU:\n${rawText}`;
+            }
 
+            const url = `/api/ai?model=${encodeURIComponent(model)}`;
             const resp = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: AI_SYSTEM_PROMPT }] },
-                contents: [{ role: 'user', parts: [{ text: rawText }] }],
-                generationConfig: { temperature: 0.25 }
+                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                generationConfig: { temperature: cfg.mode === 'custom' ? 0.35 : 0.25 }
               })
             });
             const data = await resp.json();
@@ -215,8 +378,9 @@ QUY TẮC BẮT BUỘC:
           } catch (err) {
             alert('Lỗi gọi AI: ' + (err.message || err));
           } finally {
+            hideAiLoading();
             btnAi.disabled = false;
-            btnAi.textContent = 'AI Lọc đề';
+            btnAi.textContent = origBtnText;
           }
         });
       }
