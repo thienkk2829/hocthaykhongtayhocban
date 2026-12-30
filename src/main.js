@@ -636,7 +636,7 @@
       try {
         saveCurrentExamToLibrary(true);
         if (typeof flushPendingExamSave === 'function') await flushPendingExamSave();
-        const sbApi = (window.QuizPop && window.QuizPop.supabase) || window.QPSupabase;
+        const sbApi = window.qpCloud;
         if (sbApi && typeof sbApi.saveVault === 'function') {
           const cleanLib = (state.library || []).filter(e => e && !e.isSharedReadOnly);
           await sbApi.saveVault(cleanLib, Array.isArray(state.history) ? state.history : []);
@@ -2067,7 +2067,7 @@
         if (typeof store.flushPendingExamSave === 'function') {
           await store.flushPendingExamSave();
         }
-        const sbApi = (window.QuizPop && window.QuizPop.supabase) || window.QPSupabase;
+        const sbApi = window.qpCloud;
         if (sbApi && typeof sbApi.saveVault === 'function') {
           const cleanLib = (st.library || []).filter(e => e && !e.isSharedReadOnly);
           await sbApi.saveVault(cleanLib, Array.isArray(st.history) ? st.history : []);
