@@ -631,7 +631,22 @@
       if (e.target === el.modalExamSettings) el.modalExamSettings.classList.add('hidden');
     });
 
-    document.getElementById('btn-save-exam')?.addEventListener('click', () => saveCurrentExamToLibrary(true));
+    document.getElementById('btn-save-exam')?.addEventListener('click', async () => {
+      window.__qpAllowExplicitSave = true;
+      try {
+        saveCurrentExamToLibrary(true);
+        if (typeof flushPendingExamSave === 'function') await flushPendingExamSave();
+        const sbApi = (window.QuizPop && window.QuizPop.supabase) || window.QPSupabase;
+        if (sbApi && typeof sbApi.saveVault === 'function') {
+          const cleanLib = (state.library || []).filter(e => e && !e.isSharedReadOnly);
+          await sbApi.saveVault(cleanLib, Array.isArray(state.history) ? state.history : []);
+        }
+      } catch (err) {
+        console.warn('[SaveVault]', err);
+      } finally {
+        window.__qpAllowExplicitSave = false;
+      }
+    });
     document.getElementById('btn-start-from-editor').addEventListener('click', () => {
       const curTitle = (el.examTitleInput.value || '').trim();
       if (state.titleDuplicateError || (curTitle && isExamTitleDuplicate(curTitle, state.currentExamId))) {
