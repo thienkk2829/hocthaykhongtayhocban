@@ -1004,6 +1004,10 @@
     if (user && entry && !entry.isSharedReadOnly) {
       persistUserDataLocal(onQuotaError);
       scheduleExamDiskWrite(user, entry, true);
+      if (window.qpCloud && typeof window.qpCloud.saveVault === 'function') {
+        const cleanLib = (state.library || []).filter(e => e && !e.isSharedReadOnly);
+        window.qpCloud.saveVault(cleanLib, Array.isArray(state.history) ? state.history : []).catch(() => {});
+      }
       return { attempt, attemptNumber: entry.attempts.length, entry };
     }
 
