@@ -574,3 +574,30 @@ body.is-shared-mode #view-section-intro > .qp-intro-topbar:not(.hidden) #btn-int
   visibility: visible !important;
   opacity: 1 !important;
 }
+/* === CAN GIUA TUYET DOI DE BAI === */
+#view-play > div:has(#play-q-text) {
+  position: relative !important;
+}
+
+#view-play > div:has(#play-q-text) > div:first-child {
+  display: block !important;
+  width: 100% !important;
+}
+
+#view-play > div:has(#play-q-text) > div:first-child > div:first-child {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+#view-play > div:has(#play-q-text) > div:first-child > div:nth-child(2) {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+}
+
+#play-q-text {
+  width: 100% !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
