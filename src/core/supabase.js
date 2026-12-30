@@ -176,6 +176,30 @@
         .eq('user_id', session.user.id);
       if (error) throw error;
       return true;
+    },
+
+    async deleteShortShares(ids) {
+      if (!sb || !Array.isArray(ids) || ids.length === 0) return false;
+      const cleanIds = ids.map(x => String(x || '').trim()).filter(Boolean);
+      if (!cleanIds.length) return false;
+      const { error } = await sb.rpc('delete_shared_exams', { share_ids: cleanIds });
+      if (error) {
+        await sb.from('shared_exams').delete().in('id', cleanIds);
+      }
+      return true;
+    },
+
+    async deleteShortShare(id) {
+      return this.deleteShortShares(id ? [id] : []);
+    },
+
+    async deleteMyAccount(shareIds = []) {
+      if (!sb) return false;
+      const cleanIds = Array.isArray(shareIds) ? shareIds.map(x => String(x || '').trim()).filter(Boolean) : [];
+      const { error } = await sb.rpc('delete_my_account', { share_ids: cleanIds });
+      if (error) throw error;
+      await sb.auth.signOut().catch(() => {});
+      return true;
     }
   };
 })();

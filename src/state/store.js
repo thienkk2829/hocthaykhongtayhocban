@@ -240,7 +240,7 @@
         user.displayName = dname;
       }
       if (vault && vault.avatar_color) user.avatarColor = vault.avatar_color;
-      if (vault && vault.avatar_data_url) user.avatarDataUrl = vault.avatar_data_url;
+      if (vault && typeof vault.avatar_data_url === 'string') user.avatarDataUrl = vault.avatar_data_url;
       state.activeUserId = user.id;
       persistUsers();
 
@@ -731,6 +731,12 @@
     await flushPendingExamSave();
     const user = getActiveUser();
     if (!user) return;
+    const allShareIds = [...(state.library || []), ...(state.trash || [])]
+      .map(x => x && (x.shareId || x.shortShareId || x.sharedId || x.shareCode))
+      .filter(Boolean);
+    if (window.qpCloud && typeof window.qpCloud.deleteMyAccount === 'function') {
+      try { await window.qpCloud.deleteMyAccount(allShareIds); } catch (_) {}
+    }
     const id = user.id;
     const username = user.username;
     try { localStorage.removeItem(getUserDataKey(id)); } catch (_) {}
@@ -1126,6 +1132,11 @@
     const user = getActiveUser();
     const idx = state.trash.findIndex(item => item.id === examId);
     if (idx === -1) return null;
+    const _delTarget = state.trash[idx];
+    const _delSid = _delTarget && (_delTarget.shareId || _delTarget.shortShareId || _delTarget.sharedId || _delTarget.shareCode);
+    if (_delSid && window.qpCloud && typeof window.qpCloud.deleteShortShare === 'function') {
+      window.qpCloud.deleteShortShare(_delSid).catch(() => {});
+    }
     const [removed] = state.trash.splice(idx, 1);
     persistUserDataLocal(onQuotaError);
 
@@ -1140,6 +1151,12 @@
   function emptyTrash(onQuotaError) {
     const user = getActiveUser();
     const count = state.trash.length;
+    const _trashShareIds = (state.trash || [])
+      .map(x => x && (x.shareId || x.shortShareId || x.sharedId || x.shareCode))
+      .filter(Boolean);
+    if (_trashShareIds.length && window.qpCloud && typeof window.qpCloud.deleteShortShares === 'function') {
+      window.qpCloud.deleteShortShares(_trashShareIds).catch(() => {});
+    }
     state.trash = [];
     persistUserDataLocal(onQuotaError);
 
