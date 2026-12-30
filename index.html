@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HocThay0TayHocBan</title>
+  <meta http-equiv="refresh" content="0;url=/dashboard.html">
+  <script>
+    window.location.replace("/dashboard.html" + window.location.search + window.location.hash);
+  </script>
+</head>
+<body>  <script src="/src/features/account/profileSettings.js"></script>
+<script id="qp-mobile-nav-autohide-script">
+(function () {
+  let cachedNav = null;
+
+  function findBottomNav() {
+    if (cachedNav && document.body.contains(cachedNav)) return cachedNav;
+    const all = document.querySelectorAll('body *');
+    for (const el of all) {
+      const st = window.getComputedStyle(el);
+      if (st.position !== 'fixed' || st.display === 'none' || st.visibility === 'hidden') continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.height >= 36 && rect.height <= 110 && rect.width >= 180 && rect.bottom >= window.innerHeight - 60) {
+        if (el.querySelectorAll('a, button').length >= 3) {
+          cachedNav = el;
+          return el;
+        }
+      }
+    }
+    return null;
+  }
+
+  function setNavHidden(nav, hidden) {
+    if (!nav) return;
+    nav.style.setProperty('transition', 'translate 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease', 'important');
+    if (hidden) {
+      nav.style.setProperty('translate', '0 150%', 'important');
+      nav.style.setProperty('opacity', '0', 'important');
+      nav.style.setProperty('pointer-events', 'none', 'important');
+    } else {
+      nav.style.setProperty('translate', '0 0', 'important');
+      nav.style.setProperty('opacity', '1', 'important');
+      nav.style.setProperty('pointer-events', 'auto', 'important');
+    }
+  }
+
+  const lastPos = new WeakMap();
+  let lastWinY = window.scrollY || 0;
+
+  function handleScroll(dy, currentY) {
+    const nav = findBottomNav();
+    if (!nav) return;
+
+    if (window.innerWidth > 767) {
+      setNavHidden(nav, false);
+      return;
+    }
+
+    if (currentY <= 20) {
+      setNavHidden(nav, false);
+    } else if (dy > 4) {
+      setNavHidden(nav, true);
+    } else if (dy < -4) {
+      setNavHidden(nav, false);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    handleScroll(y - lastWinY, y);
+    lastWinY = y;
+  }, { passive: true });
+
+  document.addEventListener('scroll', (e) => {
+    const target = e.target;
+    if (!target || target === document || target === window || !(target instanceof Element)) return;
+    if (target.closest('#modal-exam-settings-mount, .modal, [role="dialog"]')) return;
+    const y = target.scrollTop || 0;
+    const prev = lastPos.has(target) ? lastPos.get(target) : y;
+    handleScroll(y - prev, y);
+    lastPos.set(target, y);
+  }, { passive: true, capture: true });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 767) setNavHidden(findBottomNav(), false);
+  });
+})();
+</script>
+<script id="qp-mobile-meta-date-script">
+(function () {
+  const DATE_RE = /^\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}$/;
+
+  function tagDateBadges(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('span, div').forEach(el => {
+      if (el.classList.contains('qp-meta-date-row')) return;
+      if (el.children.length > 2) return;
+      const txt = (el.textContent || '').trim();
+      if (DATE_RE.test(txt)) {
+        el.classList.add('qp-meta-date-row');
+      }
+    });
+  }
+
+  function init() {
+    tagDateBadges(document.body);
+    new MutationObserver(() => tagDateBadges(document.body))
+      .observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
