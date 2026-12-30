@@ -2006,7 +2006,7 @@
     }
 
     /* qp_create_step2_settings */
-    const isCreateNewPage = /\/create\.html$/i.test(window.location.pathname || '');
+    const isCreateNewPage = /\/create(?:\.html)?\/?$/i.test(window.location.pathname || '');
     if (isCreateNewPage && !window.__qpCreateSettingsConfirmed) {
       const openSettingsBtn = document.getElementById('btn-open-exam-settings');
       const doneBtn = document.getElementById('me-done-btn');
