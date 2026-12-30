@@ -784,13 +784,13 @@
                 </div>
                 ${typeof h.score === 'number' ? `<span class="qp-edp-score-badge">${QP.tAddon('score_unit', { n: h.score })}</span>` : ''}
               </div>
-              <div class="qp-edp-attempt-meta">
+              <div class="qp-edp-attempt-meta" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;">
                 <span>${QP.tAddon('duration_label')}</span>
                 <strong class="text-[#3A2436]">${dur ? formatDuration(dur) : '—'}</strong>
               </div>
-              <div class="qp-edp-attempt-meta">
-                <span>${QP.tAddon('timestamp_label')}</span>
-                <span>${formatDateTime(ts)}</span>
+              <div class="qp-edp-attempt-meta" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;">
+                <span style="white-space:nowrap;flex-shrink:0;">${QP.tAddon('timestamp_label')}</span>
+                <span style="margin-left:auto;text-align:right;white-space:nowrap;">${formatDateTime(ts)}</span>
               </div>
             </div>`;
         }).join('')}
