@@ -328,9 +328,9 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 180));
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    setTimeout(boot, 180);
+    boot();
   }
   setInterval(boot, 800);
 })();
