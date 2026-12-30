@@ -184,8 +184,15 @@
           avEl.innerHTML = `<img decoding="async" src="${img.src}" alt="Avatar" />`;
         }
       } else {
-        const initials = srcAvatar.textContent.trim() || nameText.slice(0, 2).toUpperCase();
-        if (avEl.textContent !== initials) avEl.textContent = initials;
+        const hasBgAvt = (srcAvatar.style.backgroundImage && srcAvatar.style.backgroundImage !== 'none') ||
+          Boolean(window.QuizPop?.store?.getActiveUser?.()?.avatarDataUrl);
+        if (!hasBgAvt) {
+          const initials = srcAvatar.textContent.trim() || nameText.slice(0, 2).toUpperCase();
+          if (avEl.querySelector('img') || avEl.textContent !== initials) {
+            avEl.style.removeProperty('padding');
+            avEl.textContent = initials;
+          }
+        }
       }
     }
 
