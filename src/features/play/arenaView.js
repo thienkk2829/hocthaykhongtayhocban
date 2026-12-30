@@ -889,17 +889,7 @@
       }
 
       try {
-        if (!window.__qpAiShortKey) {
-          const kr = await fetch('/api-key.txt?t=' + Date.now(), { cache: 'no-store' });
-          if (kr.ok) {
-            const ktxt = await kr.text();
-            const klines = ktxt.split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#') && !s.startsWith('//'));
-            const k = (klines[0] || '').replace(/^["']|["']$/g, '').trim();
-            if (k && k !== 'PASTE_YOUR_GEMINI_API_KEY_HERE') window.__qpAiShortKey = k;
-          }
-        }
-        const apiKey = window.__qpAiShortKey || '';
-        if (apiKey) {
+        if (true) {
           const prompt = `Bạn là giám khảo chấm câu hỏi Trả lời ngắn theo NGỮ NGHĨA.
 Câu hỏi: ${q.text || ''}
 Đáp án chuẩn (chấp nhận): ${q.shortAnswers.join(' | ')}
@@ -920,7 +910,7 @@ Quy tắc chấm:
             })
           });
           if (resp.ok) {
-            const data = await resp.json();
+            const url = '/api/ai?model=gemini-3.5-flash-lite';
             let txt = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts)
               ? data.candidates[0].content.parts.map(p => p.text || '').join('')
               : '';
