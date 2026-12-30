@@ -790,7 +790,7 @@
               </div>
               <div class="qp-edp-attempt-meta" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;">
                 <span style="white-space:nowrap;flex-shrink:0;">${QP.tAddon('timestamp_label')}</span>
-                <span style="margin-left:auto;text-align:right;white-space:nowrap;">${formatDateTime(ts)}</span>
+                <strong style="font-weight:500;margin-left:auto;text-align:right;white-space:nowrap;flex:0 0 auto;">${formatDateTime(ts)}</strong>
               </div>
             </div>`;
         }).join('')}

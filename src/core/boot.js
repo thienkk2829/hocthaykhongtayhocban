@@ -67,7 +67,7 @@
     '/src/core/i18n-addons.js',
     '/src/features/account/gamification.js',
     '/src/features/home/smart-search.js',
-    '/src/features/library/exam-detail-page.js?v=20261231',
+    '/src/features/library/exam-detail-page.js?v=20261231-3',
     '/src/core/i18n.js',
     '/src/core/data-router.js'
   ];
