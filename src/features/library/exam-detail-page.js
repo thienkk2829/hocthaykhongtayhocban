@@ -846,7 +846,7 @@
     }
 
     view.innerHTML = `
-      <div class="qp-edp-shell" data-is-owner="${isOwner ? '1' : '0'}"><style>.qp-edp-shell[data-is-owner="0"] [data-edp-act="edit"], .qp-edp-shell[data-is-owner="0"] [data-edp-act="delete"], .qp-edp-shell[data-is-owner="0"] [data-edp-tab="settings"] { display: none !important; } .qp-edp-left-card { align-self: start !important; height: fit-content !important; }</style>
+      <div class="qp-edp-shell" data-is-owner="${isOwner ? '1' : '0'}"><style>.qp-edp-shell[data-is-owner="0"] [data-edp-act="edit"], .qp-edp-shell[data-is-owner="0"] [data-edp-act="delete"], .qp-edp-shell[data-is-owner="0"] [data-edp-tab="settings"] { display: none !important; } .qp-edp-left-card { align-self: start !important; height: fit-content !important; } .qp-edp-right-head { display: none !important; }</style>
         <!-- Thanh trên cùng -->
         <div class="qp-edp-topbar">
           <button type="button" id="btn-edp-back" class="qp-edp-back-btn">
