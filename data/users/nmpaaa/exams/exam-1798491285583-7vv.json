@@ -1,0 +1,24 @@
+{
+  "id": "exam-1798491285583-7vv",
+  "title": "Bộ đề chưa đặt tên",
+  "rawText": "\n\nCâu 1. Nhập câu hỏi trả lời ngắn ở đây?\nĐáp án: 1 | 2\n \n\nCâu 1. Nhập câu hỏi trả lời ngắn ở đây?\nĐáp án: 1 | 2\n",
+  "examSettings": {
+    "timeMode": "per_question",
+    "timePerQuestion": 20,
+    "totalExamMinutes": 15,
+    "showInstantFeedback": true,
+    "autoAdvance": false,
+    "autoAdvanceDelay": 0.7,
+    "allowNavigator": true,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showSectionIntros": true
+  },
+  "questionExtras": {},
+  "attempts": [],
+  "lastOpenedAt": 1798491285583,
+  "ownerId": "usr-1798421671212-ig4k",
+  "ownerDisplayName": "Nguyễn Mai Phương Anh",
+  "createdAt": 1798491285583,
+  "updatedAt": 1798491285583
+}

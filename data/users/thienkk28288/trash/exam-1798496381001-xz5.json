@@ -1,0 +1,39 @@
+{
+  "id": "exam-1798496381001-xz5",
+  "title": "Bộ đề chưa đặt tên (7)",
+  "rawText": "\n\nCâu 1. Nhập nội dung câu hỏi Đúng/Sai ở đây:\n*a) Nhận định đúng 1\n*b) Nhận định sai 2\n*c) Nhận định đúng 3\n*d) Nhận định sai 4\n\n\n\n\nCâu 2. Nhập nội dung câu hỏi Đúng/Sai ở đây:\n*a) Nhận định đúng 1\nb) Nhận định sai 2\n\n",
+  "examSettings": {
+    "timeMode": "per_question",
+    "timePerQuestion": 20,
+    "totalExamMinutes": 15,
+    "showInstantFeedback": true,
+    "autoAdvance": false,
+    "autoAdvanceDelay": 0.7,
+    "allowNavigator": true,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showSectionIntros": true
+  },
+  "questionExtras": {},
+  "attempts": [
+    {
+      "id": "att-1798496429069-7my",
+      "completedAt": 1798496429069,
+      "total": 2,
+      "correct": 0,
+      "wrong": 2,
+      "accuracy": 0,
+      "score": 0,
+      "maxStreak": 0,
+      "durationSec": 44,
+      "playerName": "thienkk2828",
+      "isGuest": false
+    }
+  ],
+  "lastOpenedAt": 1798496429819,
+  "ownerId": "usr-1798318138137-3nep",
+  "ownerDisplayName": "thienkk2828",
+  "createdAt": 1798496381001,
+  "updatedAt": 1798584304528,
+  "deletedAt": 1798584311139
+}

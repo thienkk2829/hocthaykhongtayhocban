@@ -1,0 +1,24 @@
+{
+  "id": "exam-1798491210573-xny",
+  "title": "Bộ đề chưa đặt tên (4)",
+  "rawText": "Câu 1. Nhập câu hỏi trả lời ngắn ở đây?\nĐáp án: 1 | 2\n",
+  "examSettings": {
+    "timeMode": "per_question",
+    "timePerQuestion": 20,
+    "totalExamMinutes": 15,
+    "showInstantFeedback": true,
+    "autoAdvance": false,
+    "autoAdvanceDelay": 0.7,
+    "allowNavigator": true,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showSectionIntros": true
+  },
+  "questionExtras": {},
+  "attempts": [],
+  "lastOpenedAt": 1798505634963,
+  "ownerId": "usr-1798318138137-3nep",
+  "ownerDisplayName": "thienkk2828",
+  "createdAt": 1798491210573,
+  "updatedAt": 1798491210573
+}

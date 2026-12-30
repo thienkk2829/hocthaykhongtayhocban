@@ -1,0 +1,64 @@
+{
+  "id": "exam-1798502211154-i7m",
+  "title": "Bộ đề chưa đặt tên (11)",
+  "rawText": "Phần V. 简答题 – TRẢ LỜI NGẮN\n\nCâu 67. 唐朝是哪一年建立的?由谁建立?\nĐáp án: 唐朝建立于公元618年,由李渊建立。\n\nCâu 68. 什么是“贞观之治”?\nĐáp án: “贞观之治”是唐太宗李世民统治时期出现的政治清明、经济发展、社会相对稳定的局面。\n\nCâu 69. 武则天在中国历史上有什么特殊地位?\nĐáp án: 武则天是中国历史上唯一正式称帝的女皇帝。她建立了周朝,成为中国历史上著名的女政治家。\n",
+  "examSettings": {
+    "timeMode": "none",
+    "timePerQuestion": 20,
+    "totalExamMinutes": 15,
+    "showInstantFeedback": true,
+    "autoAdvance": true,
+    "autoAdvanceDelay": 0.7,
+    "allowNavigator": true,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showSectionIntros": true
+  },
+  "questionExtras": {},
+  "attempts": [
+    {
+      "id": "att-1798502255427-zv3",
+      "completedAt": 1798502255427,
+      "total": 3,
+      "correct": 1,
+      "wrong": 2,
+      "accuracy": 33,
+      "score": 830,
+      "maxStreak": 1,
+      "durationSec": 35,
+      "playerName": "thienkk2828",
+      "isGuest": false
+    },
+    {
+      "id": "att-1798502499331-ken",
+      "completedAt": 1798502499331,
+      "total": 3,
+      "correct": 2,
+      "wrong": 1,
+      "accuracy": 67,
+      "score": 1446,
+      "maxStreak": 2,
+      "durationSec": 47,
+      "playerName": "thienkk2828",
+      "isGuest": false
+    },
+    {
+      "id": "att-1798576654343-mua",
+      "completedAt": 1798576654343,
+      "total": 3,
+      "correct": 0,
+      "wrong": 3,
+      "accuracy": 0,
+      "score": 0,
+      "maxStreak": 0,
+      "durationSec": 34,
+      "playerName": "thienkk2828",
+      "isGuest": false
+    }
+  ],
+  "lastOpenedAt": 1798580345133,
+  "ownerId": "usr-1798318138137-3nep",
+  "ownerDisplayName": "thienkk2828",
+  "createdAt": 1798502211154,
+  "updatedAt": 1798576617356
+}

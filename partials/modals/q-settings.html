@@ -1,0 +1,95 @@
+<!-- MODAL 1: PER-QUESTION SETTINGS -->
+  <div id="modal-q-settings" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[var(--card,#FFFFFF)] border border-[var(--border,#E5E7EB)] rounded-3xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl anim-slide-up">
+      <div class="px-5 py-4 border-b border-[var(--border,#E5E7EB)] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="mq-section-tag" class="text-xs font-black uppercase" style="color:#DB2777;">PHẦN I</div>
+          <h3 id="mq-title" class="font-extrabold text-base truncate">Câu 1</h3>
+        </div>
+        <button id="mq-close-btn" type="button" title="Đóng" class="w-8 h-8 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] flex items-center justify-center hover:opacity-80">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5">
+        <div id="mq-question-preview" class="p-3 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] text-xs sm:text-sm font-semibold line-clamp-3"></div>
+
+        <div class="space-y-2.5">
+          <label class="font-extrabold text-sm flex items-center gap-1.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Ảnh minh họa</span>
+          </label>
+
+          <div id="mq-image-preview-box" class="hidden relative rounded-2xl border border-[var(--border,#E5E7EB)] bg-[var(--background,#F6F7FB)] p-2 flex flex-col items-center gap-2">
+            <img id="mq-image-preview" src="" alt="Ảnh" class="max-h-52 w-auto rounded-xl object-contain" />
+            <button id="mq-remove-image-btn" type="button" class="px-3 py-1 rounded-lg bg-red-500/15 text-red-600 text-xs font-bold hover:bg-red-500/25 inline-flex items-center gap-1">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              <span>Xóa ảnh</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="mq-image-file-input" class="cursor-pointer px-3.5 py-2 rounded-xl font-bold text-xs text-white transition hover:opacity-90 inline-flex items-center gap-1.5" style="background:#46178F;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Tải ảnh</span>
+            </label>
+            <input id="mq-image-file-input" type="file" accept="image/*" class="hidden" />
+            <input id="mq-image-url-input" type="url" placeholder="URL ảnh..." class="flex-1 min-w-[160px] px-3 py-2 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] text-xs focus:outline-none focus:ring-2 focus:ring-pink-500" />
+            <button id="mq-apply-url-btn" type="button" class="px-3 py-2 rounded-xl border border-[var(--border,#E5E7EB)] bg-[var(--background,#F6F7FB)] text-xs font-bold hover:opacity-80">Dán link</button>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-[var(--border,#E5E7EB)]">
+          <label class="font-extrabold text-sm flex items-center gap-1.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>Thời gian</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-qtime="inherit" class="mq-time-mode-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">Theo đề</button>
+            <button type="button" data-qtime="none" class="mq-time-mode-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">Không giới hạn</button>
+            <button type="button" data-qtime="custom" class="mq-time-mode-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">Tùy chỉnh</button>
+          </div>
+          <div id="mq-custom-time-row" class="hidden flex items-center gap-2 pt-1">
+            <input id="mq-custom-time-input" type="number" min="3" max="3600" value="30" class="w-24 px-3 py-2 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-pink-500" />
+            <span class="text-xs font-semibold text-[var(--muted-foreground,#64748B)]">giây</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-[var(--border,#E5E7EB)]">
+          <label class="font-extrabold text-sm flex items-center gap-1.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Hệ số điểm</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-qmult="1" class="mq-mult-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">1x</button>
+            <button type="button" data-qmult="2" class="mq-mult-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">2x</button>
+            <button type="button" data-qmult="0" class="mq-mult-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">0x</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-[var(--border,#E5E7EB)]">
+          <div class="font-extrabold text-sm flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Cố định A-B-C-D</span>
+          </div>
+          <button id="mq-lock-order-toggle" type="button" role="switch" aria-checked="false" class="toggle-track"><span class="toggle-knob"></span></button>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-[var(--border,#E5E7EB)]">
+          <label for="mq-explanation-input" class="font-extrabold text-sm flex items-center gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+            <span>Giải thích</span>
+          </label>
+          <textarea id="mq-explanation-input" rows="3" placeholder="Lời giải..." class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 resize-y"></textarea>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-[var(--border,#E5E7EB)] flex items-center justify-between gap-2 bg-[var(--background,#F6F7FB)]">
+        <button id="mq-reset-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold text-red-500 hover:bg-red-500/10 transition">Mặc định</button>
+        <button id="mq-save-btn" type="button" class="btn-3d btn-kahoot-primary px-5 py-2 rounded-xl font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Lưu</span>
+        </button>
+      </div>
+    </div>
+  </div>

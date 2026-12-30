@@ -1,0 +1,36 @@
+{
+  "id": "exam-1798487548952-tys",
+  "title": "Bộ đề chưa đặt tên (3)",
+  "rawText": "\n\nCâu 1. thiện dệp trai ko\nĐáp án: có\n\n",
+  "examSettings": {
+    "timeMode": "none",
+    "timePerQuestion": 20,
+    "totalExamMinutes": 15,
+    "showInstantFeedback": true,
+    "autoAdvance": true,
+    "autoAdvanceDelay": 0.7,
+    "allowNavigator": true,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showSectionIntros": true
+  },
+  "questionExtras": {},
+  "updatedAt": 1798490729386,
+  "attempts": [
+    {
+      "id": "att-1798490732593-mji",
+      "completedAt": 1798490732593,
+      "total": 1,
+      "correct": 1,
+      "wrong": 0,
+      "accuracy": 100,
+      "score": 500,
+      "maxStreak": 1,
+      "durationSec": 3,
+      "playerName": "Nguyễn Mai Phương Anh",
+      "isGuest": false
+    }
+  ],
+  "lastOpenedAt": 1798490741230,
+  "deletedAt": 1798491165745
+}

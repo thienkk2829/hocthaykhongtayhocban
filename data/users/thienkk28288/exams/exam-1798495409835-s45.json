@@ -1,0 +1,38 @@
+{
+  "id": "exam-1798495409835-s45",
+  "title": "Bộ đề chưa đặt tên (6)",
+  "rawText": "Câu 1. Nội dung nhận định đúng/sai.\n*A. Đúng\nB. Sai\n\nCâu 2. Nội dung nhận định đúng/sai.\n*A. Đúng\nB. Sai\n\nCâu 3. Nội dung nhận định đúng/sai.\n*A. Đúng\nB. Sai\n",
+  "examSettings": {
+    "timeMode": "per_question",
+    "timePerQuestion": 20,
+    "totalExamMinutes": 15,
+    "showInstantFeedback": false,
+    "autoAdvance": false,
+    "autoAdvanceDelay": 0.7,
+    "allowNavigator": true,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showSectionIntros": true
+  },
+  "questionExtras": {},
+  "attempts": [
+    {
+      "id": "att-1798495434778-o1d",
+      "completedAt": 1798495434778,
+      "total": 3,
+      "correct": 2,
+      "wrong": 1,
+      "accuracy": 67,
+      "score": 1940,
+      "maxStreak": 1,
+      "durationSec": 9,
+      "playerName": "thienkk2828",
+      "isGuest": false
+    }
+  ],
+  "lastOpenedAt": 1798495447547,
+  "ownerId": "usr-1798318138137-3nep",
+  "ownerDisplayName": "thienkk2828",
+  "createdAt": 1798495409835,
+  "updatedAt": 1798495409835
+}

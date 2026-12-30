@@ -1,0 +1,71 @@
+{
+  "id": "exam-1798318171896-6d4",
+  "title": "Bộ đề chưa đặt tên",
+  "rawText": "Phần I. 选择题 – Trắc nghiệm\n\nCâu 1. 五代十国时期开始于哪一年？\nWǔdài Shíguó shíqī kāishǐ yú nǎ yī nián?\nThời kỳ Ngũ Đại Thập Quốc bắt đầu năm nào?\nA. 618年\n*B. 907年\nC. 960年\nD. 979年\n\nCâu 2. 五代十国时期是在什么朝代灭亡后开始的？\nThời kỳ Ngũ Đại Thập Quốc bắt đầu sau khi triều đại nào diệt vong?\nA. 汉朝\nB. 隋朝\n*C. 唐朝\nD. 宋朝\n\nCâu 3. 五代具体指哪五个朝代？\nNgũ Đại cụ thể chỉ năm triều đại nào?\n*A. 后梁、后唐、后晋、后汉、后周\nB. 唐、宋、元、明、清\nC. 秦、汉、魏、晋、隋\nD. 辽、金、宋、夏、元\n\nCâu 4. 五代中的第一个朝代是什么？\nA. 后唐\nB. 后晋\nC. 后周\n*D. 后梁\n\nCâu 5. 五代中的最后一个朝代是什么？\nA. 后汉\n*B. 后周\nC. 后梁\nD. 后唐\n\nCâu 6. 后梁的建立者是谁？\nA. 李存勖\nB. 石敬瑭\n*C. 朱温\nD. 赵匡胤\n\nCâu 7. 后唐的建立者是谁？\n*A. 李存勖\nB. 刘知远\nC. 郭威\nD. 柴荣\n\nCâu 8. 后晋的建立者是谁？\nA. 朱温\n*B. 石敬瑭\nC. 刘知远\nD. 郭威\n\nCâu 9. 后汉的建立者是谁？\nA. 柴荣\nB. 李存勖\n*C. 刘知远\nD. 赵匡胤\n\nCâu 10. 后周的建立者是谁？\n*A. 郭威\nB. 朱温\nC. 石敬瑭\nD. 李存勖\n\nCâu 11. 后周著名的皇帝是谁？\nA. 宋太祖\n*B. 周世宗柴荣\nC. 唐太宗\nD. 汉高祖\n\nCâu 12. 960年发生了什么重要事件？\nA. 安史之乱\n*B. 陈桥兵变\nC. 黄巢起义\nD. 玄武门之变\n\nCâu 13. 谁发动了陈桥兵变？\nA. 朱温\nB. 柴荣\n*C. 赵匡胤\nD. 石敬瑭\n\nCâu 14. 赵匡胤建立了哪个朝代？\nA. 后周\n*B. 北宋\nC. 南宋\nD. 后梁\n\nCâu 15. 宋朝建立于哪一年？\nA. 907年\nB. 923年\n*C. 960年\nD. 979年\n\nCâu 16. 北宋建立后，定都在哪里？\nA. 长安\nB. 洛阳\n*C. 开封\nD. 南京\n\nCâu 17. 五代十国时期结束于哪一年？\nA. 907年\nB. 960年\n*C. 979年\nD. 1127年\n\nCâu 18. 五代主要分布在中国的哪个地区？\n*A. 北方\nB. 南方\nC. 西南地区\nD. 东北地区\n\nCâu 19. 十国主要分布在哪里？\nA. 中国北方\n*B. 中国南方及其他地区\nC. 西北地区\nD. 东北地区\n\nCâu 20. 五代十国时期的主要政治特点是什么？\nA. 长期统一\n*B. 政权更替频繁，藩镇割据\nC. 中央集权高度稳定\nD. 没有战争\n\nCâu 21. 下列哪个政权属于十国？\nA. 后梁\nB. 后唐\n*C. 南唐\nD. 后周\n\nCâu 22. 下列哪个政权不属于十国？\nA. 吴越\nB. 南唐\n*C. 后晋\nD. 南汉\n\nCâu 23. 石敬瑭为了得到契丹的支持，割让了什么地方？\nA. 江南\n*B. 燕云十六州\nC. 四川\nD. 两广\n\nCâu 24. 周世宗柴荣改革的主要目的是什么？\n*A. 加强国力，为统一全国奠定基础\nB. 建立元朝\nC. 推翻唐朝\nD. 发展海上贸易\n\nCâu 25. 979年北宋基本统一全国，意味着什么？\nA. 唐朝重新建立\n*B. 五代十国分裂局面基本结束\nC. 元朝建立\nD. 南宋建立",
+  "examSettings": {
+    "timeMode": "per_question",
+    "timePerQuestion": 20,
+    "totalExamMinutes": 60,
+    "showInstantFeedback": true,
+    "autoAdvance": true,
+    "autoAdvanceDelay": 0.7,
+    "allowNavigator": true,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showSectionIntros": true
+  },
+  "questionExtras": {},
+  "attempts": [
+    {
+      "id": "att-1798407085695-rur",
+      "completedAt": 1798407085695,
+      "total": 25,
+      "correct": 10,
+      "wrong": 15,
+      "accuracy": 40,
+      "score": 5000,
+      "maxStreak": 2,
+      "durationSec": 19
+    },
+    {
+      "id": "att-1798408538425-ax8",
+      "completedAt": 1798408538425,
+      "total": 25,
+      "correct": 10,
+      "wrong": 15,
+      "accuracy": 40,
+      "score": 5000,
+      "maxStreak": 2,
+      "durationSec": 15
+    },
+    {
+      "id": "att-1798418789170-mxz",
+      "completedAt": 1798418789170,
+      "total": 25,
+      "correct": 10,
+      "wrong": 15,
+      "accuracy": 40,
+      "score": 9952,
+      "maxStreak": 2,
+      "durationSec": 12,
+      "playerName": "manh",
+      "isGuest": true
+    },
+    {
+      "id": "att-1798418866392-srk",
+      "completedAt": 1798418866392,
+      "total": 25,
+      "correct": 10,
+      "wrong": 15,
+      "accuracy": 40,
+      "score": 9948,
+      "maxStreak": 2,
+      "durationSec": 9,
+      "playerName": "thienkk2828",
+      "isGuest": false
+    }
+  ],
+  "lastOpenedAt": 1798487936802,
+  "createdAt": 1798318171896,
+  "updatedAt": 1798413795684
+}

@@ -1,0 +1,38 @@
+{
+  "id": "exam-1798498494243-ebr",
+  "title": "Bộ đề chưa đặt tên (9)",
+  "rawText": "\n\nCâu 1. Hãy sắp xếp các sự kiện sau theo đúng trình tự:\nA. Sự kiện 1\nB. Sự kiện 2\nC. Sự kiện 3\nD. Sự kiện 4\nĐáp án: B – A – D – C\n",
+  "examSettings": {
+    "timeMode": "none",
+    "timePerQuestion": 20,
+    "totalExamMinutes": 15,
+    "showInstantFeedback": true,
+    "autoAdvance": false,
+    "autoAdvanceDelay": 0.7,
+    "allowNavigator": true,
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "showSectionIntros": true
+  },
+  "questionExtras": {},
+  "attempts": [
+    {
+      "id": "att-1798498529300-zdl",
+      "completedAt": 1798498529300,
+      "total": 1,
+      "correct": 0,
+      "wrong": 1,
+      "accuracy": 0,
+      "score": 0,
+      "maxStreak": 0,
+      "durationSec": 33,
+      "playerName": "thienkk2828",
+      "isGuest": false
+    }
+  ],
+  "lastOpenedAt": 1798498538523,
+  "ownerId": "usr-1798318138137-3nep",
+  "ownerDisplayName": "thienkk2828",
+  "createdAt": 1798498494243,
+  "updatedAt": 1798498494243
+}
