@@ -601,3 +601,30 @@ body.is-shared-mode #view-section-intro > .qp-intro-topbar:not(.hidden) #btn-int
   margin-left: auto !important;
   margin-right: auto !important;
 }
+/* === CAN GIUA DOC DE BAI RIENG TREN MAY TINH === */
+@media (min-width: 769px) {
+  #view-play:not(:has(#play-q-image-wrap:not(.hidden))) > div:has(#play-q-text) {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  #view-play:not(:has(#play-q-image-wrap:not(.hidden))) > div:has(#play-q-text) > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+  }
+
+  #view-play:not(:has(#play-q-image-wrap:not(.hidden))) > div:has(#play-q-text) > div:first-child > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+  }
+}
