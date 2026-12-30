@@ -413,6 +413,12 @@
       return lang === 'zh' ? `第 ${m[1]} 次 • ${rest}` : `Pokus ${m[1]} • ${rest}`;
     }
 
+    m = s.match(/^Đúng\s+(\d+\/\d+)$/i);
+    if (m) return lang === 'zh' ? `答对 ${m[1]}` : `Správně ${m[1]}`;
+
+    m = s.match(/^([\d.,]+)\s*điểm$/i);
+    if (m) return lang === 'zh' ? `${m[1]} 分` : `${m[1]} bodů`;
+
     m = s.match(/^Đúng\s+(\d+\/\d+)\s*•\s*([\d.,]+)\s*điểm\s*•\s*(.+)$/i);
     if (m) return lang === 'zh' ? `答对 ${m[1]} • ${m[2]} 分 • ${m[3]}` : `Správně ${m[1]} • ${m[2]} bodů • ${m[3]}`;
 

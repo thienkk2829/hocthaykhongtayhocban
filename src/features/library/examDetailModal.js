@@ -121,8 +121,8 @@
 
     const last = attempts[count - 1];
     return `
-      <div class="rounded-2xl border border-[var(--border,#E5E7EB)] bg-[var(--background,#F6F7FB)] p-3.5 sm:p-4 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="rounded-2xl border border-[var(--border,#E5E7EB)] bg-[var(--background,#F6F7FB)] p-4 space-y-3" style="padding:14px 16px;">
+        <div class="flex flex-wrap items-center justify-between gap-2" style="margin-bottom:10px;">
           <div class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5" style="color:#46178F;">
             ${icon('trendUp', 15)}<span>Biểu đồ tiến bộ theo từng lần làm (%)</span>
           </div>
