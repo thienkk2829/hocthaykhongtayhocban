@@ -900,7 +900,7 @@ Quy tắc chấm:
 - Chấm SAI (isCorrect: false) nếu sai bản chất, trái ngược ý, lạc đề, đoán mò quá chung chung hoặc thiếu từ khóa/số liệu quyết định.
 - Trả về DUY NHẤT JSON hợp lệ theo mẫu: {"isCorrect": true, "feedback": "nhận xét ngắn gọn tiếng Việt dưới 15 từ"}`;
 
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const url = '/api/ai?model=gemini-3.5-flash-lite';
           const resp = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -910,7 +910,7 @@ Quy tắc chấm:
             })
           });
           if (resp.ok) {
-            const url = '/api/ai?model=gemini-3.5-flash-lite';
+            const data = await resp.json();
             let txt = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts)
               ? data.candidates[0].content.parts.map(p => p.text || '').join('')
               : '';
