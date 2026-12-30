@@ -713,7 +713,7 @@
               <div class="text-sm font-extrabold mt-1.5" style="color:${trendColor};">${trendText}</div>
             </div>
           </div>
-          <div class="rounded-2xl border border-[#F5DCE7] bg-white p-3.5">
+          <div class="rounded-2xl border border-[#F5DCE7] bg-white p-3.5" style="padding:14px;overflow:hidden;">
             <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
               <div class="text-xs font-bold text-[#3A2436]">Biểu đồ tiến bộ theo từng lượt làm${selectedUser !== '__ALL__' ? ` • ${escapeHtml(selectedUser)}` : ''}</div>
               ${userFilterHtml}
@@ -846,7 +846,7 @@
     }
 
     view.innerHTML = `
-      <div class="qp-edp-shell" data-is-owner="${isOwner ? '1' : '0'}"><style>.qp-edp-shell[data-is-owner="0"] [data-edp-act="edit"], .qp-edp-shell[data-is-owner="0"] [data-edp-act="delete"], .qp-edp-shell[data-is-owner="0"] [data-edp-tab="settings"] { display: none !important; } .qp-edp-left-card { align-self: start !important; height: fit-content !important; } .qp-edp-right-head { display: none !important; }</style>
+      <div class="qp-edp-shell" data-is-owner="${isOwner ? '1' : '0'}"><style>.qp-edp-shell[data-is-owner="0"] [data-edp-act="edit"], .qp-edp-shell[data-is-owner="0"] [data-edp-act="delete"], .qp-edp-shell[data-is-owner="0"] [data-edp-tab="settings"] { display: none !important; } .qp-edp-left-card { align-self: start !important; height: fit-content !important; } .qp-edp-right-head { display: none !important; } .qp-edp-share-btn { margin-top: 10px !important; } .qp-edp-attempt-meta { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; } .qp-edp-attempt-meta > span:first-child { white-space: nowrap !important; flex-shrink: 0 !important; } .qp-edp-attempt-meta > span:last-child, .qp-edp-attempt-meta > strong:last-child { text-align: right !important; white-space: nowrap !important; }</style>
         <!-- Thanh trên cùng -->
         <div class="qp-edp-topbar">
           <button type="button" id="btn-edp-back" class="qp-edp-back-btn">
