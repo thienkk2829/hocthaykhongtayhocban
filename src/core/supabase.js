@@ -138,7 +138,7 @@
       if (!session || !session.user) return null;
       const { data, error } = await sb
         .from('user_vault')
-        .select('username, display_name, library, history')
+        .select('username, display_name, library, history, avatar_data_url, avatar_color')
         .eq('user_id', session.user.id)
         .maybeSingle();
       if (error) throw error;
@@ -158,6 +158,22 @@
         history: Array.isArray(history) ? history : [],
         updated_at: new Date().toISOString()
       });
+      if (error) throw error;
+      return true;
+    },
+
+    async saveProfile({ displayName, avatarColor, avatarDataUrl }) {
+      if (!sb) return false;
+      const session = await this.getSession();
+      if (!session || !session.user) return false;
+      const patch = { updated_at: new Date().toISOString() };
+      if (displayName !== undefined) patch.display_name = displayName;
+      if (avatarColor !== undefined) patch.avatar_color = avatarColor;
+      if (avatarDataUrl !== undefined) patch.avatar_data_url = avatarDataUrl;
+      const { error } = await sb
+        .from('user_vault')
+        .update(patch)
+        .eq('user_id', session.user.id);
       if (error) throw error;
       return true;
     }

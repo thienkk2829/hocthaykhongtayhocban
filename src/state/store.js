@@ -239,6 +239,8 @@
       } else {
         user.displayName = dname;
       }
+      if (vault && vault.avatar_color) user.avatarColor = vault.avatar_color;
+      if (vault && vault.avatar_data_url) user.avatarDataUrl = vault.avatar_data_url;
       state.activeUserId = user.id;
       persistUsers();
 
@@ -711,6 +713,13 @@
     if (clearPassword) user.passwordHash = '';
     else if (newPassword) user.passwordHash = simpleHash(newPassword);
     persistUsers();
+    if (window.qpCloud && typeof window.qpCloud.saveProfile === 'function') {
+      window.qpCloud.saveProfile({
+        displayName: user.displayName,
+        avatarColor: user.avatarColor,
+        avatarDataUrl: user.avatarDataUrl || ''
+      }).catch(() => {});
+    }
     if (state.storageMode === 'disk') {
       await syncUserProfileToDisk(user);
       await syncUsersIndexToDisk();
