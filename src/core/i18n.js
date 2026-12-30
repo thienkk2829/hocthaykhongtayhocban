@@ -102,6 +102,12 @@
     'Tổng lượt làm': { zh: '总练习次数', cs: 'Celkem pokusů' },
     'Cao nhất': { zh: '最高分', cs: 'Nejlepší' },
     'Trung bình': { zh: '平均分', cs: 'Průměr' },
+    'Số lần hoàn thành': { zh: '完成次数', cs: 'Počet dokončení' },
+    'Biểu đồ tiến bộ theo từng lần làm (%)': { zh: '每次练习进步曲线 (%)', cs: 'Graf pokroku podle pokusů (%)' },
+    'Lịch sử hoàn thành': { zh: '完成历史', cs: 'Historie dokončení' },
+    'Chưa có lịch sử hoàn thành nào.': { zh: '暂无完成历史。', cs: 'Zatím žádná historie.' },
+    'Xóa lịch sử': { zh: '清除历史', cs: 'Smazat historii' },
+    'Khách': { zh: '访客', cs: 'Host' },
     'Tiến bộ': { zh: '进步幅度', cs: 'Pokrok' },
     'Biểu đồ tiến bộ theo từng lượt làm': { zh: '每次练习进步曲线', cs: 'Graf pokroku podle pokusů' },
     'Cố lên nhé!': { zh: '继续加油！', cs: 'Nevzdávej to!' },
@@ -394,6 +400,21 @@
 
     m = s.match(/^Bộ đề chưa đặt tên\s*\((\d+)\)$/i);
     if (m) return lang === 'zh' ? `未命名题库 (${m[1]})` : `Nepojmenovaný test (${m[1]})`;
+
+    m = s.match(/^Cập nhật:\s*(.+)$/i);
+    if (m) return lang === 'zh' ? `更新于：${m[1]}` : `Aktualizováno: ${m[1]}`;
+
+    m = s.match(/^Cao nhất\s*\((\d+\/\d+)\s*câu\)$/i);
+    if (m) return lang === 'zh' ? `最高 (${m[1]} 题)` : `Nejlepší (${m[1]} otázek)`;
+
+    m = s.match(/^Lần\s+(\d+)\s*•\s*(.+)$/i);
+    if (m) {
+      const rest = m[2].replace(/(\d[\d.,]*)\s*điểm/gi, lang === 'zh' ? '$1 分' : '$1 bodů');
+      return lang === 'zh' ? `第 ${m[1]} 次 • ${rest}` : `Pokus ${m[1]} • ${rest}`;
+    }
+
+    m = s.match(/^Đúng\s+(\d+\/\d+)\s*•\s*([\d.,]+)\s*điểm\s*•\s*(.+)$/i);
+    if (m) return lang === 'zh' ? `答对 ${m[1]} • ${m[2]} 分 • ${m[3]}` : `Správně ${m[1]} • ${m[2]} bodů • ${m[3]}`;
 
     m = s.match(/^(\d+)\s*lần$/i);
     if (m) return lang === 'zh' ? `${m[1]} 次` : `${m[1]}×`;
