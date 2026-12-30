@@ -4993,3 +4993,16 @@ html, body, button, a, label, input, textarea, select {
     font-size: 16px !important;
   }
 }
+/* === KHOA CUNG MAU NUT AI LOC DE (TRANG SOAN DE - FIX SAFARI/MOBILE) === */
+#btn-ai-format {
+  background-color: #7C3AED !important;
+  background-image: linear-gradient(90deg, #7C3AED 0%, #DB2777 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+#btn-ai-format:hover {
+  background-image: linear-gradient(90deg, #6D28D9 0%, #BE185D 100%) !important;
+  color: #FFFFFF !important;
+}
