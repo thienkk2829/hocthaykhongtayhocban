@@ -54,7 +54,7 @@
     '/src/features/play/lobbyView.js',
     '/src/features/play/arenaView.js',
     '/src/features/editor/trueFalseSupport.js',
-    '/src/features/play/resultsView.js',
+    '/src/features/play/resultsView.js?v=20261231-4',
     '/src/features/library/libraryView.js',
     '/src/features/home/homeView.js',
     '/src/features/trash/trashView.js',

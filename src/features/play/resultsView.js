@@ -198,15 +198,15 @@ window.__qpRvT = function (key) {
     el.resSectionBreakdown.innerHTML = sectionStats.map(st => {
       const barColor = st.pct >= 80 ? '#26890C' : st.pct >= 50 ? '#D89E00' : '#E21B3C';
       return `
-        <div class="p-3.5 rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)] space-y-2">
-          <div class="flex items-center justify-between gap-2">
+        <div class="rounded-xl bg-[var(--background,#F6F7FB)] border border-[var(--border,#E5E7EB)]" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+          <div class="flex items-center justify-between gap-3" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <div class="min-w-0">
               <div class="text-xs font-black uppercase" style="color:#DB2777;">${escapeHtml(st.meta.label)}</div>
               <div class="text-sm font-bold truncate">${escapeHtml(st.meta.title || 'Trắc nghiệm')}</div>
             </div>
             <div class="text-sm font-black shrink-0" style="color:${barColor};">${st.ok}/${st.total} (${st.pct}%)</div>
           </div>
-          <div class="w-full h-2 rounded-full bg-[var(--card,#FFFFFF)] overflow-hidden">
+          <div class="w-full rounded-full overflow-hidden" style="width:100%;height:8px;border-radius:999px;background:rgba(148,163,184,0.18);overflow:hidden;">
             <div class="h-full rounded-full" style="width:${st.pct}%; background:${barColor};"></div>
           </div>
         </div>`;
