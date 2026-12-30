@@ -248,7 +248,7 @@
   }
 
   function mountAccountToolbar() {
-    if (!/account\.html/i.test(window.location.pathname)) return;
+    if (!/\/account(?:\.html)?\/?$/i.test(window.location.pathname)) return;
     if (document.getElementById('qp-outside-logout-btn')) return;
 
     // Tim nut banh rang (gear) trong the Ho so
@@ -299,7 +299,7 @@
 
 
   function guardEditorOwnership() {
-    if (!/(create|editor)\.html/i.test(window.location.pathname)) return;
+    if (!/\/(create|editor)(?:\.html)?\/?$/i.test(window.location.pathname)) return;
     const examId = new URLSearchParams(window.location.search).get('exam');
     if (!examId) return;
     const QP = window.QuizPop;

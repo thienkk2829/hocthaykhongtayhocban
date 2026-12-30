@@ -671,7 +671,7 @@
         return;
       }
     } catch (_) {}
-    if (/trash\.html$/i.test(window.location.pathname)) {
+    if (/\/trash(?:\.html)?\/?$/i.test(window.location.pathname)) {
       window.location.href = 'dashboard.html';
     } else {
       switchView('home');
@@ -1577,7 +1577,7 @@
   window.__qpSplitPlayUrlInit = true;
 
   function syncPlayModeUrl() {
-    if (!window.location.pathname.endsWith('/play.html')) return;
+    if (!/\/play(?:\.html)?\/?$/i.test(window.location.pathname)) return;
     const playView = document.getElementById('view-play');
     if (!playView || playView.classList.contains('hidden')) return;
 
@@ -1601,7 +1601,7 @@
   }
 
   window.addEventListener('popstate', () => {
-    if (!window.location.pathname.endsWith('/play.html')) return;
+    if (!/\/play(?:\.html)?\/?$/i.test(window.location.pathname)) return;
     const params = new URLSearchParams(window.location.search);
     const playView = document.getElementById('view-play');
     if (params.get('mode') !== 'playing' && playView && !playView.classList.contains('hidden')) {
