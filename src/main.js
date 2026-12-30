@@ -2461,7 +2461,7 @@
     /* qp_preload_praise_voices */
     PRAISE_LEVELS.forEach(lvl => {
       const u = '/assets/streak-voices/' + lvl.file;
-      if (audioCache.has(u) || missingFiles.has(u)) return;
+      missingFiles.add(u); return; // tat preload mp3 tranh 404
       try {
         const a = new Audio();
         a.preload = 'auto';

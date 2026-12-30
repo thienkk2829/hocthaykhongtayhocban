@@ -2,7 +2,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. Proxy cho tính năng AI (lọc đề & chấm câu trả lời ngắn) — không cache
+    // 1. Health check (tránh lỗi 404 /api/health)
+    if (url.pathname === '/api/health') {
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-store'
+        }
+      });
+    }
+
+    // 2. Proxy cho tính năng AI (lọc đề & chấm câu trả lời ngắn) — không cache
     if (url.pathname === '/api/ai' && request.method === 'POST') {
       const apiKey = env.GEMINI_API_KEY;
       if (!apiKey) {
@@ -37,10 +48,9 @@ export default {
       });
     }
 
-    // 2. Các file tĩnh (HTML, CSS, JS, ảnh, âm thanh, font...)
+    // 3. Các file tĩnh (HTML, CSS, JS, ảnh, âm thanh, font...)
     const response = await env.ASSETS.fetch(request);
 
-    // Chỉ gắn cache cho request GET/HEAD trả về thành công (200)
     if ((request.method !== 'GET' && request.method !== 'HEAD') || !response.ok) {
       return response;
     }
@@ -49,13 +59,10 @@ export default {
     const newHeaders = new Headers(response.headers);
 
     if (/\.(png|jpg|jpeg|webp|gif|svg|ico|mp3|wav|ogg|woff|woff2|ttf)$/.test(pathname)) {
-      // Ảnh, âm thanh, font: lưu 30 ngày
       newHeaders.set('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
     } else if (/\.(css|js)$/.test(pathname)) {
-      // CSS, JS: lưu 1 giờ, tự cập nhật ngầm trong nền để sửa code vẫn ăn nhanh
       newHeaders.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
     } else {
-      // HTML & dữ liệu động: luôn kiểm tra bản mới nhất
       newHeaders.set('Cache-Control', 'no-cache');
     }
 
