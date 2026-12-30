@@ -713,7 +713,7 @@
               <div class="text-sm font-extrabold mt-1.5" style="color:${trendColor};">${trendText}</div>
             </div>
           </div>
-          <div class="rounded-2xl border border-[#F5DCE7] bg-white p-3.5 qp-edp-chart-box">
+          <div class="rounded-2xl border border-[#F5DCE7] bg-white p-3.5" style="padding:14px;overflow:hidden;">
             <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
               <div class="text-xs font-bold text-[#3A2436]">Biểu đồ tiến bộ theo từng lượt làm${selectedUser !== '__ALL__' ? ` • ${escapeHtml(selectedUser)}` : ''}</div>
               ${userFilterHtml}
@@ -784,13 +784,13 @@
                 </div>
                 ${typeof h.score === 'number' ? `<span class="qp-edp-score-badge">${QP.tAddon('score_unit', { n: h.score })}</span>` : ''}
               </div>
-              <div class="qp-edp-attempt-meta">
+              <div class="qp-edp-attempt-meta" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;">
                 <span>${QP.tAddon('duration_label')}</span>
                 <strong class="text-[#3A2436]">${dur ? formatDuration(dur) : '—'}</strong>
               </div>
-              <div class="qp-edp-attempt-meta">
-                <span>${QP.tAddon('timestamp_label')}</span>
-                <span>${formatDateTime(ts)}</span>
+              <div class="qp-edp-attempt-meta" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;">
+                <span style="white-space:nowrap;flex-shrink:0;">${QP.tAddon('timestamp_label')}</span>
+                <span style="margin-left:auto;text-align:right;white-space:nowrap;">${formatDateTime(ts)}</span>
               </div>
             </div>`;
         }).join('')}
@@ -846,7 +846,7 @@
     }
 
     view.innerHTML = `
-      <div class="qp-edp-shell" data-is-owner="${isOwner ? '1' : '0'}"><style>.qp-edp-shell[data-is-owner="0"] [data-edp-act="edit"], .qp-edp-shell[data-is-owner="0"] [data-edp-act="delete"], .qp-edp-shell[data-is-owner="0"] [data-edp-tab="settings"] { display: none !important; } .qp-edp-left-card { align-self: start !important; height: fit-content !important; } @media (max-width: 768px) { .qp-edp-right-head { display: none !important; } .qp-edp-share-btn { margin-top: 10px !important; } .qp-edp-attempt-meta { display: flex !important; width: 100% !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; } .qp-edp-attempt-meta > span:first-child { white-space: nowrap !important; flex-shrink: 0 !important; } .qp-edp-attempt-meta > span:last-child, .qp-edp-attempt-meta > strong:last-child { margin-left: auto !important; text-align: right !important; white-space: nowrap !important; } .qp-edp-chart-box { padding: 14px !important; overflow: hidden !important; } }</style>
+      <div class="qp-edp-shell" data-is-owner="${isOwner ? '1' : '0'}"><style>.qp-edp-shell[data-is-owner="0"] [data-edp-act="edit"], .qp-edp-shell[data-is-owner="0"] [data-edp-act="delete"], .qp-edp-shell[data-is-owner="0"] [data-edp-tab="settings"] { display: none !important; } .qp-edp-left-card { align-self: start !important; height: fit-content !important; } .qp-edp-right-head { display: none !important; } .qp-edp-share-btn { margin-top: 10px !important; } .qp-edp-attempt-meta { display: flex !important; width: 100% !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; } .qp-edp-attempt-meta > span:first-child { white-space: nowrap !important; flex-shrink: 0 !important; } .qp-edp-attempt-meta > span:last-child, .qp-edp-attempt-meta > strong:last-child { margin-left: auto !important; text-align: right !important; white-space: nowrap !important; }</style>
         <!-- Thanh trên cùng -->
         <div class="qp-edp-topbar">
           <button type="button" id="btn-edp-back" class="qp-edp-back-btn">
