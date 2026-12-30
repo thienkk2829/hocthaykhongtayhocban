@@ -82,7 +82,9 @@
         payload.attempts = list;
         const { error: upErr } = await sb
           .from('shared_exams')
-          .upsert({ id: String(id), payload });
+          .update({ payload })
+          .eq('id', String(id));
+        if (upErr) console.warn('[qpCloud] appendSharedAttempt update error:', upErr);
         return !upErr;
       } catch (_) {
         return false;
