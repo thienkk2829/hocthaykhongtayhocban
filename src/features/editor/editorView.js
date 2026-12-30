@@ -119,7 +119,7 @@
         btnAi.type = 'button';
         btnAi.id = 'btn-ai-format';
         btnAi.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-700 hover:to-pink-700 text-white shadow-sm transition inline-flex items-center gap-1';
-        btnAi.textContent = '✨ AI Lọc đề';
+        btnAi.textContent = 'AI Lọc đề';
         refBtn.insertAdjacentElement('afterend', btnAi);
 
         const loadKeyFromFile = async () => {
@@ -213,7 +213,7 @@ QUY TẮC BẮT BUỘC:
             alert('Lỗi gọi AI: ' + (err.message || err));
           } finally {
             btnAi.disabled = false;
-            btnAi.textContent = '✨ AI Lọc đề';
+            btnAi.textContent = 'AI Lọc đề';
           }
         });
       }
