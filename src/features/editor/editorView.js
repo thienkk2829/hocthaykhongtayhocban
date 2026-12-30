@@ -181,18 +181,12 @@ QUY TẮC BẮT BUỘC:
             return;
           }
 
-          const apiKey = await loadKeyFromFile();
-          if (!apiKey) {
-            alert('Chưa tìm thấy API Key hợp lệ trong file api-key.txt.');
-            return;
-          }
-
           const model = 'gemini-3.5-flash-lite';
           btnAi.disabled = true;
           btnAi.textContent = '⏳ Đang lọc đề...';
 
           try {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const url = `/api/ai?model=${encodeURIComponent(model)}`;
 
             const resp = await fetch(url, {
               method: 'POST',
