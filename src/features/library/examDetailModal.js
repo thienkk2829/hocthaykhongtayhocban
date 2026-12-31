@@ -156,6 +156,7 @@
     const st = document.createElement('style');
     st.id = 'qp-med-mobile-style';
     st.textContent = `
+      #modal-exam-detail > div > div:last-child > div.ml-auto { display: none !important; }
       @media (max-width: 768px) {
         #modal-exam-detail { padding: 18px !important; }
         #modal-exam-detail > div {
