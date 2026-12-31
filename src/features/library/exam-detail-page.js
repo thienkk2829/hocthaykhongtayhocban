@@ -6,7 +6,27 @@
   let currentExamId = null;
   let currentTab = 'history'; // 'history' | 'content'
   let searchFilter = '';
-  let previousViewId = 'view-home';
+    let previousViewId = 'view-home';
+  (function injectEdpFilterMobileStyle() {
+    if (document.getElementById('qp-edp-filter-mobile-style')) return;
+    const st = document.createElement('style');
+    st.id = 'qp-edp-filter-mobile-style';
+    st.textContent = `
+      @media (max-width: 768px) {
+        #qp-edp-user-filter-menu {
+          left: 0 !important;
+          right: auto !important;
+          min-width: 190px !important;
+          max-width: calc(100vw - 56px) !important;
+        }
+        #qp-edp-user-filter-menu button {
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+        }
+      }
+    `;
+    document.head.appendChild(st);
+  })();
 
   function escapeHtml(str) {
     return String(str || '')
