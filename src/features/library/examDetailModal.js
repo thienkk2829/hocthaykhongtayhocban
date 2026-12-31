@@ -151,6 +151,99 @@
       </div>`;
   }
 
+    (function injectMedMobileStyle() {
+    if (document.getElementById('qp-med-mobile-style')) return;
+    const st = document.createElement('style');
+    st.id = 'qp-med-mobile-style';
+    st.textContent = `
+      @media (max-width: 768px) {
+        #modal-exam-detail { padding: 18px !important; }
+        #modal-exam-detail > div {
+          height: 78dvh !important;
+          max-height: 78dvh !important;
+          display: flex !important;
+          flex-direction: column !important;
+        }
+        #modal-exam-detail > div > div:first-child {
+          padding: 10px 14px !important;
+          flex-shrink: 0 !important;
+        }
+        #modal-exam-detail > div > div:nth-child(2) {
+          padding: 8px 14px !important;
+          overflow: hidden !important;
+          display: flex !important;
+          flex-direction: column !important;
+          flex: 1 1 0% !important;
+          min-height: 0 !important;
+          gap: 8px !important;
+        }
+        #modal-exam-detail > div > div:nth-child(2) > * {
+          margin-top: 0 !important;
+        }
+        #med-summary-grid {
+          gap: 5px !important;
+          flex-shrink: 0 !important;
+        }
+        #med-summary-grid > div {
+          padding: 4px 6px !important;
+          border-radius: 10px !important;
+        }
+        #med-summary-grid > div > div:first-child {
+          font-size: 13px !important;
+          line-height: 1.15 !important;
+        }
+        #med-summary-grid > div > div:last-child {
+          font-size: 9.5px !important;
+          line-height: 1.15 !important;
+          margin-top: 1px !important;
+        }
+        #med-chart-box {
+          flex-shrink: 0 !important;
+        }
+        #med-chart-box > div {
+          padding: 8px 10px !important;
+        }
+        #med-chart-box > div > div:first-child {
+          margin-bottom: 4px !important;
+          gap: 4px !important;
+        }
+        #med-chart-focus {
+          font-size: 10px !important;
+          padding: 2px 6px !important;
+        }
+        #med-chart-box svg {
+          max-height: 90px !important;
+          min-width: 0 !important;
+        }
+        #modal-exam-detail > div > div:nth-child(2) > div:last-child {
+          display: flex !important;
+          flex-direction: column !important;
+          flex: 1 1 0% !important;
+          min-height: 0 !important;
+          gap: 6px !important;
+        }
+        #modal-exam-detail > div > div:nth-child(2) > div:last-child > h4 {
+          flex-shrink: 0 !important;
+          margin: 0 !important;
+          font-size: 12.5px !important;
+        }
+        #med-history-list {
+          flex: 1 1 0% !important;
+          min-height: 0 !important;
+          max-height: none !important;
+          overflow-y: auto !important;
+          -webkit-overflow-scrolling: touch !important;
+          padding-right: 2px !important;
+        }
+        #modal-exam-detail > div > div:last-child {
+          padding: 8px 14px !important;
+          flex-shrink: 0 !important;
+        }
+      }
+    `;
+    document.head.appendChild(st);
+  })();
+
   function renderExamDetailContent() {
     const exam = state.library.find(e => e.id === activeExamId);
     if (!exam) {
